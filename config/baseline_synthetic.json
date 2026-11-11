@@ -1,0 +1,41 @@
+{
+  "_WARNING": "SYNTHETIC. These are not traffic counts. No turning-count survey was done and no free turning-count source exists for these junctions. The numbers were chosen by the author to represent a moderately busy arterial corridor and are only a stand-in for the classified counts a real TIA would survey. Every result that depends on them is repeated across a range of scale factors.",
+  "units": "pcu/h, general traffic excluding scheduled buses (buses are added from LTA DataMall headways)",
+  "external_inflows": {
+    "LC_S_NB": {"AM": 1050, "PM": 1350, "desc": "Lorong Chuan northbound arriving at J1 from Braddell Road"},
+    "CG_OUT":  {"AM": 80,   "PM": 180,  "desc": "Chuan Grove arriving at J1 (existing uses)"},
+    "SA3_WB":  {"AM": 520,  "PM": 420,  "desc": "Serangoon Avenue 3 westbound arriving at J2"},
+    "AMK_EB":  {"AM": 2000, "PM": 1750, "desc": "Ang Mo Kio Avenue 1 eastbound arriving at J3"},
+    "LCE_WB":  {"AM": 1650, "PM": 1900, "desc": "Lorong Chuan (east arm) westbound arriving at J3"}
+  },
+  "turn_proportions": {
+    "J1": {
+      "NB": {"NB_L": {"AM": 0.06, "PM": 0.03}, "NB_T": "rest"},
+      "SB": {"SB_R": {"AM": 0.05, "PM": 0.02}, "SB_T": "rest"},
+      "CG": {"CG_R": {"AM": 0.55, "PM": 0.55}, "CG_L": "rest"}
+    },
+    "J2": {
+      "NB": {"NB_R": {"AM": 0.18, "PM": 0.20}, "NB_T": "rest"},
+      "SB": {"SB_L": {"AM": 0.15, "PM": 0.18}, "SB_T": "rest"},
+      "WB": {"WB_L": {"AM": 0.55, "PM": 0.50}, "WB_R": "rest"}
+    },
+    "J3": {
+      "NB": {"NB_L": {"AM": 0.45, "PM": 0.45}, "NB_R": "rest"},
+      "EB": {"EB_R": {"AM": 0.28, "PM": 0.30}, "EB_T": "rest"},
+      "WB": {"WB_L": {"AM": 0.22, "PM": 0.25}, "WB_T": "rest"}
+    }
+  },
+  "links": {
+    "_note": "how approach arrivals are built from upstream departures; the model has no access between the junctions",
+    "J3.EB": ["ext:AMK_EB"],
+    "J3.WB": ["ext:LCE_WB"],
+    "J2.WB": ["ext:SA3_WB"],
+    "J2.SB": ["J3.EB_R", "J3.WB_L"],
+    "J1.SB": ["J2.SB_T", "J2.WB_L"],
+    "J1.NB": ["ext:LC_S_NB"],
+    "J1.CG": ["ext:CG_OUT"],
+    "J2.NB": ["J1.NB_T", "J1.CG_L"],
+    "J3.NB": ["J2.NB_T", "J2.WB_R"]
+  },
+  "scale_sweep": [0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5]
+}

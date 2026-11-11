@@ -1,0 +1,442 @@
+{
+  "_note": "Junction layouts. Lane counts come from OpenStreetMap tags where a way id is given; everything marked 'assumed' has not been checked on site. Phasing is assumed throughout: LTA does not publish signal plans. Singapore drives on the left, so a left turn is the near-side turn.",
+  "defaults": {
+    "lost_time_per_phase_s": 5,
+    "lost_time_note": "assumption: start-up loss plus the unused part of a 3 s amber and 2-3 s all-red",
+    "lane_width_m": 3.2,
+    "median_m": 2.0,
+    "sat_flow_arterial_pcu_per_h_lane": 2000,
+    "sat_flow_minor_pcu_per_h_lane": 1800,
+    "sat_flow_note": "2,000 pcu/hr/lane for arterial roads is the LTA TIA Guidelines s5.4 guide value; the guidelines ask for lower values on residential streets without giving one, so 1,800 is an assumption"
+  },
+  "junctions": [
+    {
+      "id": "J1",
+      "name": "Lorong Chuan / Chuan Grove",
+      "lat": 1.35048,
+      "lon": 103.86155,
+      "control": "traffic signals (OSM nodes 7010627474, 12836967808, 12836967809, 1090849488)",
+      "not_modelled": "the driveway on the east side of J1, opposite Chuan Grove (OSM way 93855420)",
+      "phases": [
+        {
+          "id": "A",
+          "desc": "Lorong Chuan through, both directions",
+          "ped_crossing_lanes": 4,
+          "ped_note": "crossing of Chuan Grove"
+        },
+        {
+          "id": "B",
+          "desc": "Lorong Chuan southbound right turn into Chuan Grove (assumed protected)",
+          "ped_crossing_lanes": 0
+        },
+        {
+          "id": "C",
+          "desc": "Chuan Grove",
+          "ped_crossing_lanes": 5,
+          "ped_note": "crossing of Lorong Chuan"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "NB",
+          "desc": "Lorong Chuan northbound, left + through",
+          "lanes": 2,
+          "phase": "A",
+          "class": "arterial",
+          "movements": {
+            "NB_L": "left",
+            "NB_T": "through"
+          },
+          "lane_source": "OSM way 749699589 lanes=2; shared left assumed"
+        },
+        {
+          "id": "SB_T",
+          "desc": "Lorong Chuan southbound, through",
+          "lanes": 2,
+          "phase": "A",
+          "class": "arterial",
+          "movements": {
+            "SB_T": "through"
+          },
+          "lane_source": "OSM way 630845902 lanes=3 turn:lanes=none|none|right",
+          "upstream_link_m": 170
+        },
+        {
+          "id": "SB_R",
+          "desc": "Lorong Chuan southbound, right turn into Chuan Grove",
+          "lanes": 1,
+          "phase": "B",
+          "class": "arterial",
+          "movements": {
+            "SB_R": "right"
+          },
+          "lane_source": "OSM way 630845902 turn:lanes=none|none|right",
+          "upstream_link_m": 170
+        },
+        {
+          "id": "CG_L",
+          "desc": "Chuan Grove, left turn to Lorong Chuan northbound",
+          "lanes": 1,
+          "phase": "C",
+          "class": "minor",
+          "movements": {
+            "CG_L": "left"
+          },
+          "lane_source": "OSM way 1355268582 lanes=2; one lane per turn assumed"
+        },
+        {
+          "id": "CG_R",
+          "desc": "Chuan Grove, right turn to Lorong Chuan southbound",
+          "lanes": 1,
+          "phase": "C",
+          "class": "minor",
+          "movements": {
+            "CG_R": "right"
+          },
+          "lane_source": "OSM way 1355268582 lanes=2; one lane per turn assumed"
+        }
+      ],
+      "bus_services": {
+        "NB_T": [
+          "105/2",
+          "159/2",
+          "73/1"
+        ],
+        "SB_T": [
+          "105/1",
+          "159/1",
+          "73/1",
+          "73T/1"
+        ]
+      }
+    },
+    {
+      "id": "J2",
+      "name": "Lorong Chuan / Serangoon Avenue 3",
+      "lat": 1.35165,
+      "lon": 103.86254,
+      "control": "traffic signals (OSM nodes 240026093, 240026381)",
+      "phases": [
+        {
+          "id": "A",
+          "desc": "Lorong Chuan through, both directions",
+          "ped_crossing_lanes": 3,
+          "ped_note": "crossing of Serangoon Avenue 3"
+        },
+        {
+          "id": "B",
+          "desc": "Lorong Chuan northbound right turn into Serangoon Avenue 3 (assumed protected)",
+          "ped_crossing_lanes": 0
+        },
+        {
+          "id": "C",
+          "desc": "Serangoon Avenue 3",
+          "ped_crossing_lanes": 6,
+          "ped_note": "crossing of Lorong Chuan"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "NB_T",
+          "desc": "Lorong Chuan northbound, through",
+          "lanes": 2,
+          "phase": "A",
+          "class": "arterial",
+          "movements": {
+            "NB_T": "through"
+          },
+          "lane_source": "OSM way 639549801 lanes=3 turn:lanes=through|through;right; read as 2 through + 1 right (assumed)",
+          "upstream_link_m": 170
+        },
+        {
+          "id": "NB_R",
+          "desc": "Lorong Chuan northbound, right turn into Serangoon Avenue 3",
+          "lanes": 1,
+          "phase": "B",
+          "class": "arterial",
+          "movements": {
+            "NB_R": "right"
+          },
+          "lane_source": "as NB_T",
+          "upstream_link_m": 170
+        },
+        {
+          "id": "SB",
+          "desc": "Lorong Chuan southbound, left + through",
+          "lanes": 3,
+          "phase": "A",
+          "class": "arterial",
+          "movements": {
+            "SB_L": "left",
+            "SB_T": "through"
+          },
+          "lane_source": "OSM way 1572157435 lanes=3 turn:lanes=left;through|through|through",
+          "upstream_link_m": 310
+        },
+        {
+          "id": "WB_L",
+          "desc": "Serangoon Avenue 3, left turn to Lorong Chuan southbound",
+          "lanes": 1,
+          "phase": "C",
+          "class": "minor",
+          "movements": {
+            "WB_L": "left"
+          },
+          "lane_source": "OSM way 633263792 lanes=3 (two-way); one lane per turn assumed"
+        },
+        {
+          "id": "WB_R",
+          "desc": "Serangoon Avenue 3, right turn to Lorong Chuan northbound",
+          "lanes": 1,
+          "phase": "C",
+          "class": "minor",
+          "movements": {
+            "WB_R": "right"
+          },
+          "lane_source": "as WB_L"
+        }
+      ],
+      "bus_services": {
+        "NB_T": [
+          "159/2",
+          "73/1"
+        ],
+        "NB_R": [
+          "105/2"
+        ],
+        "SB_T": [
+          "159/1",
+          "73/1",
+          "73T/1"
+        ],
+        "SB_L": [
+          "58/1"
+        ],
+        "WB_L": [
+          "105/1"
+        ],
+        "WB_R": [
+          "58/2"
+        ]
+      }
+    },
+    {
+      "id": "J3",
+      "name": "Ang Mo Kio Avenue 1 / Lorong Chuan",
+      "lat": 1.35393,
+      "lon": 103.86425,
+      "control": "traffic signals (OSM nodes 2963972912, 229406125, 4315391883, 2963972911)",
+      "not_modelled": "the two left-turn slip lanes (OSM ways 292837134 and 526328254): Lorong Chuan northbound to Ang Mo Kio Avenue 1 westbound, and Lorong Chuan (east arm) westbound to Lorong Chuan southbound. Their flows are reported but not given a degree of saturation.",
+      "phases": [
+        {
+          "id": "A",
+          "desc": "Ang Mo Kio Avenue 1 / Lorong Chuan (east arm) through, both directions",
+          "ped_crossing_lanes": 5,
+          "ped_note": "crossing of Lorong Chuan south arm"
+        },
+        {
+          "id": "B",
+          "desc": "Ang Mo Kio Avenue 1 eastbound right turn into Lorong Chuan (assumed protected)",
+          "ped_crossing_lanes": 0
+        },
+        {
+          "id": "C",
+          "desc": "Lorong Chuan south arm, right turn",
+          "ped_crossing_lanes": 7,
+          "ped_note": "crossing of the main road"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "EB_T",
+          "desc": "Ang Mo Kio Avenue 1 eastbound, through",
+          "lanes": 2,
+          "phase": "A",
+          "class": "arterial",
+          "movements": {
+            "EB_T": "through"
+          },
+          "lane_source": "OSM way 479124342 lanes=4 turn:lanes=through|through|right|right"
+        },
+        {
+          "id": "EB_R",
+          "desc": "Ang Mo Kio Avenue 1 eastbound, right turn to Lorong Chuan southbound",
+          "lanes": 2,
+          "phase": "B",
+          "class": "arterial",
+          "movements": {
+            "EB_R": "right"
+          },
+          "lane_source": "OSM way 479124342 turn:lanes=through|through|right|right"
+        },
+        {
+          "id": "WB_T",
+          "desc": "Lorong Chuan (east arm) westbound, through",
+          "lanes": 3,
+          "phase": "A",
+          "class": "arterial",
+          "movements": {
+            "WB_T": "through"
+          },
+          "lane_source": "OSM way 630163194 lanes=3; the left turn uses the slip lane"
+        },
+        {
+          "id": "NB_R",
+          "desc": "Lorong Chuan northbound, right turn to Lorong Chuan (east arm)",
+          "lanes": 2,
+          "phase": "C",
+          "class": "arterial",
+          "movements": {
+            "NB_R": "right"
+          },
+          "lane_source": "OSM approach way tagged lanes=3 turn:lanes=left|right|right",
+          "upstream_link_m": 310
+        }
+      ],
+      "slip_movements": [
+        "NB_L",
+        "WB_L"
+      ],
+      "bus_services": {
+        "NB_L": [
+          "159/2",
+          "58/2"
+        ],
+        "NB_R": [
+          "73/1"
+        ],
+        "EB_R": [
+          "159/1",
+          "58/1"
+        ],
+        "EB_T": [
+          "22/1",
+          "24/1",
+          "133/1",
+          "135/1",
+          "136/1",
+          "156/2",
+          "45/2",
+          "53/1",
+          "853/1",
+          "853M/1"
+        ],
+        "WB_T": [
+          "133/2",
+          "135/2",
+          "136/2",
+          "156/1",
+          "22/2",
+          "24/1",
+          "45/1",
+          "53/1",
+          "853/2",
+          "853M/2"
+        ],
+        "WB_L": [
+          "73/1",
+          "73T/1"
+        ]
+      }
+    }
+  ],
+  "paths": {
+    "_note": "junction movements used by development traffic to and from each gateway",
+    "S": {
+      "out": [
+        [
+          "J1",
+          "CG_R"
+        ]
+      ],
+      "in": [
+        [
+          "J1",
+          "NB_L"
+        ]
+      ]
+    },
+    "SE": {
+      "out": [
+        [
+          "J1",
+          "CG_L"
+        ],
+        [
+          "J2",
+          "NB_R"
+        ]
+      ],
+      "in": [
+        [
+          "J2",
+          "WB_L"
+        ],
+        [
+          "J1",
+          "SB_R"
+        ]
+      ]
+    },
+    "W": {
+      "out": [
+        [
+          "J1",
+          "CG_L"
+        ],
+        [
+          "J2",
+          "NB_T"
+        ],
+        [
+          "J3",
+          "NB_L"
+        ]
+      ],
+      "in": [
+        [
+          "J3",
+          "EB_R"
+        ],
+        [
+          "J2",
+          "SB_T"
+        ],
+        [
+          "J1",
+          "SB_R"
+        ]
+      ]
+    },
+    "E": {
+      "out": [
+        [
+          "J1",
+          "CG_L"
+        ],
+        [
+          "J2",
+          "NB_T"
+        ],
+        [
+          "J3",
+          "NB_R"
+        ]
+      ],
+      "in": [
+        [
+          "J3",
+          "WB_L"
+        ],
+        [
+          "J2",
+          "SB_T"
+        ],
+        [
+          "J1",
+          "SB_R"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "_note": "Study definition. Values marked 'assumption' are this project's choices, not data. Sources are in DATA_SOURCES.md.",
+  "site": {
+    "name": "Chuan Grove GLS site (Reserve List, 2H2026 GLS Programme)",
+    "source": "URA press release pr26-75 (27 Oct 2026), Annex A",
+    "site_area_m2": 31695.7,
+    "land_use_zoning": "Residential",
+    "max_gfa_m2": 79240,
+    "estimated_units": 930,
+    "lease_years": 99,
+    "ura_site_plan_point": {
+      "lat": 1.3536922207162823,
+      "lon": 103.8581156730652,
+      "note": "point encoded in the site-location-plan link of Annex A (URA SPACE map link)"
+    },
+    "mp2025_gpr": "2.5",
+    "access_road": "Chuan Grove",
+    "access_assumption": "assumption: all vehicular access is from Chuan Grove (the site also abuts Ang Mo Kio Avenue 1 next to the CTE interchange, where a direct access is treated as unavailable)"
+  },
+  "committed_developments": [
+    {
+      "name": "Chuan Grove GLS site awarded Jul 2025 (2H2024 Confirmed List)",
+      "units": 555,
+      "source": "URA press release pr24-57 (3 Dec 2024)"
+    },
+    {
+      "name": "Chuan Grove GLS site awarded Sep 2025 (1H2025 Confirmed List)",
+      "units": 505,
+      "source": "URA press release pr25-23 (13 May 2025)"
+    }
+  ],
+  "assessment": {
+    "base_year": 2026,
+    "opening_year": 2032,
+    "opening_year_note": "assumption: the site is on the Reserve List and has no tender date; 2032 allows for a sale in 2027 and about five years to completion",
+    "background_growth_per_year": 0.005,
+    "background_growth_note": "upper end of the 0% to 0.5% per annum typical range in LTA TIA Guidelines s5.2",
+    "peaks": [
+      "AM",
+      "PM"
+    ]
+  },
+  "trip_generation": {
+    "occupancy": 1.0,
+    "occupancy_note": "LTA TIA Guidelines Table 2.1: opening year assuming full occupation",
+    "car_occupancy_commute": 1.0,
+    "car_occupancy_note": "assumption, conservative: every 'car only' commuter in the Census is counted as one car",
+    "am_window_hours": [
+      5,
+      11
+    ],
+    "am_peak_search_hours": [
+      6,
+      9
+    ],
+    "pm_window_hours": [
+      15,
+      22
+    ],
+    "pm_peak_search_hours": [
+      17,
+      20
+    ],
+    "counter_peak_ratio_source": "HK TPDM Vol 1 Ch 3 Annex D Table 1, Private Housing Medium-Density R(B), 100 m2, level A, mean",
+    "benchmarks": {
+      "TPDM R(A) 80 m2 mean": {
+        "am_gen": 0.1058,
+        "am_att": 0.0605,
+        "pm_gen": 0.0426,
+        "pm_att": 0.059
+      },
+      "TPDM R(A) 80 m2 upper": {
+        "am_gen": 0.1379,
+        "am_att": 0.0905,
+        "pm_gen": 0.0563,
+        "pm_att": 0.0689
+      },
+      "TPDM R(B) 100 m2 mean": {
+        "am_gen": 0.1887,
+        "am_att": 0.0942,
+        "pm_gen": 0.0862,
+        "pm_att": 0.1214
+      },
+      "TPDM R(B) 100 m2 upper": {
+        "am_gen": 0.2203,
+        "am_att": 0.1219,
+        "pm_gen": 0.1115,
+        "pm_att": 0.1563
+      }
+    },
+    "benchmark_note": "pcu/hr/flat at 95% confidence level; Hong Kong Transport Department, TPDM Volume 1 Chapter 3 Annex D Table 1, August 2026 edition, accessibility level A. R(A) rows assume 4-8 flats per car park space, R(B) rows 1-4."
+  },
+  "temporal_profile": {
+    "bus_stops": [
+      "66091",
+      "66099",
+      "66701",
+      "66709",
+      "66021",
+      "66029"
+    ],
+    "note": "DataMall passenger volume by bus stop, Aug 2026, weekdays: tap-ins approximate departures, tap-outs arrivals. A proxy: it describes bus users at the six stops nearest the site, not car drivers."
+  },
+  "distribution": {
+    "note": "Census 2020 car/taxi commuters living in the site's planning region, by workplace planning area. Each workplace is assigned to a gateway by the bearing from the site to the planning-area centroid. A documented proxy for a shortest-path assignment.",
+    "gateways": {
+      "S": {
+        "label": "Lorong Chuan south (Braddell Road, CTE)",
+        "bearing_from": 135,
+        "bearing_to": 265
+      },
+      "W": {
+        "label": "Ang Mo Kio Avenue 1 west (CTE, Ang Mo Kio, Bishan)",
+        "bearing_from": 265,
+        "bearing_to": 15
+      },
+      "E": {
+        "label": "Lorong Chuan east (Boundary Road, Yio Chu Kang Road)",
+        "bearing_from": 15,
+        "bearing_to": 80
+      },
+      "SE": {
+        "label": "Serangoon Avenue 3 (Upper Serangoon Road)",
+        "bearing_from": 80,
+        "bearing_to": 135
+      }
+    }
+  },
+  "ptal": {
+    "walk_detour_factor": 1.3,
+    "walk_speed_m_per_min": 80,
+    "detour_note": "assumption: walk distance = straight-line distance x 1.3; LTA Annex H wants a walking network",
+    "rail_trains_per_hour": 20,
+    "rail_note": "assumption: Circle Line AM peak, about one train every 3 minutes per direction; not taken from a dataset"
+  },
+  "tcp": {
+    "road": "Chuan Grove, carriageway from the cul-de-sac end towards Lorong Chuan (one-way, 2 lanes per OSM way 1355268582)",
+    "route_osm_way_ids": [
+      1572400227,
+      1355268582
+    ],
+    "route_note": "chainage 0 is the start of the one-lane turning loop (OSM way 1572400227); the two-lane carriageway follows it and ends at the J1 stop line",
+    "closed_carriageway_osm_way_id": 1355268582,
+    "design_speed_kmh": 50,
+    "design_speed_note": "assumption: OSM carries no posted limit for Chuan Grove, so Singapore's general 50 km/h limit is used; this gives longer distances than the COP 'Local Access 40 km/h' column",
+    "road_class": "minor",
+    "closed_lane": "left (kerbside)",
+    "work_area_start_on_carriageway_m": 250,
+    "work_area_length_m": 30,
+    "lane_width_m": 3.2,
+    "work": "assumption: short-term stationary works in the kerbside lane, for example a service-connection trench for the development; the real location and extent come from the developer's design",
+    "work_zone_lane_capacity_pcu_per_h": 1600,
+    "work_zone_capacity_note": "assumption: one open lane past the work area carries about 1,600 pcu/h; used only for a demand-versus-capacity screen"
+  },
+  "sensitivity": {
+    "practical_x": 0.9,
+    "scale_grid": {
+      "from": 0.5,
+      "to": 2.0,
+      "step": 0.01
+    },
+    "note": "0.90 as the practical degree of saturation is a common working threshold, not an LTA criterion"
+  }
+}
