@@ -1,0 +1,329 @@
+{
+ "baseline_tests": 86,
+ "total": 32,
+ "killed": 32,
+ "survived": 0,
+ "killed_without_snapshot": 32,
+ "mutants": [
+  {
+   "id": "M01",
+   "file": "tia/signal.py",
+   "desc": "Webster optimum cycle: 1 + Y instead of 1 - Y",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_signal.py::test_choose_cycle_rounds_up_and_respects_lta_range",
+   "seconds": 22.3
+  },
+  {
+   "id": "M02",
+   "file": "tia/signal.py",
+   "desc": "cycle rounded down instead of up",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_signal.py::test_choose_cycle_rounds_up_and_respects_lta_range",
+   "seconds": 23.3
+  },
+  {
+   "id": "M03",
+   "file": "tia/signal.py",
+   "desc": "cycle no longer capped at LTA's 150 s",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 1,
+   "example_failure": "tests/test_signal.py::test_choose_cycle_rounds_up_and_respects_lta_range",
+   "seconds": 28.9
+  },
+  {
+   "id": "M04",
+   "file": "tia/signal.py",
+   "desc": "greens split equally instead of by flow ratio",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 4,
+   "example_failure": "tests/test_signal.py::test_analyse_junction_hand",
+   "seconds": 20.4
+  },
+  {
+   "id": "M05",
+   "file": "tia/signal.py",
+   "desc": "critical X_c ignores lost time",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_signal.py::test_analyse_junction_hand",
+   "seconds": 27.1
+  },
+  {
+   "id": "M06",
+   "file": "tia/signal.py",
+   "desc": "capacity uses C/g instead of g/C",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 12,
+   "example_failure": "tests/test_pipeline.py::test_reoptimised_timing_is_no_worse_than_keeping_base_timing",
+   "seconds": 24.2
+  },
+  {
+   "id": "M07",
+   "file": "tia/signal.py",
+   "desc": "Webster uniform delay: (1-lam) not squared",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 1,
+   "example_failure": "tests/test_signal.py::test_webster_delay_hand",
+   "seconds": 66.9
+  },
+  {
+   "id": "M08",
+   "file": "tia/signal.py",
+   "desc": "Webster correction term: exponent 2 + 5 instead of 2 + 5 lam",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 1,
+   "example_failure": "tests/test_signal.py::test_webster_delay_hand",
+   "seconds": 65.4
+  },
+  {
+   "id": "M09",
+   "file": "tia/signal.py",
+   "desc": "HCM uniform delay without the min(1, X) cap",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_signal.py::test_hcm_delay_oversaturated_hand",
+   "seconds": 76.4
+  },
+  {
+   "id": "M10",
+   "file": "tia/signal.py",
+   "desc": "HCM incremental delay: 4 k I X instead of 8 k I X",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_signal.py::test_hcm_delay_oversaturated_hand",
+   "seconds": 66.7
+  },
+  {
+   "id": "M11",
+   "file": "tia/signal.py",
+   "desc": "Akcelik x0 with s in pcu/h instead of pcu/s",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_signal.py::test_akcelik_overflow_queue_hand",
+   "seconds": 72.9
+  },
+  {
+   "id": "M12",
+   "file": "tia/signal.py",
+   "desc": "overflow queue QT/2 instead of QT/4",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_signal.py::test_akcelik_overflow_queue_hand",
+   "seconds": 65.8
+  },
+  {
+   "id": "M13",
+   "file": "tia/signal.py",
+   "desc": "shared-lane factor ignores the share of turners",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_signal.py::test_turn_factors_hcm_mirrored_for_left_hand_traffic",
+   "seconds": 68.6
+  },
+  {
+   "id": "M14",
+   "file": "tia/signal.py",
+   "desc": "peak flow factor multiplied instead of divided",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_signal.py::test_analyse_junction_fixed_timing_is_respected",
+   "seconds": 63.6
+  },
+  {
+   "id": "M15",
+   "file": "tia/signal.py",
+   "desc": "pedestrian green: L x S_p instead of L / S_p",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_signal.py::test_pedestrian_minimum_green_hcm",
+   "seconds": 64.7
+  },
+  {
+   "id": "M16",
+   "file": "tia/signal.py",
+   "desc": "critical flow ratio takes the smallest group of a phase",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_pipeline.py::test_reoptimised_timing_is_no_worse_than_keeping_base_timing",
+   "seconds": 60.7
+  },
+  {
+   "id": "M17",
+   "file": "tia/tripgen.py",
+   "desc": "AM peak-hour share not applied",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 4,
+   "example_failure": "tests/test_pipeline.py::test_adopted_trip_generation_reproduces_hand_chain",
+   "seconds": 58.4
+  },
+  {
+   "id": "M18",
+   "file": "tia/tripgen.py",
+   "desc": "car occupancy multiplied instead of divided",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 1,
+   "example_failure": "tests/test_tripgen_distribution.py::test_first_principles_hand",
+   "seconds": 58.9
+  },
+  {
+   "id": "M19",
+   "file": "tia/tripgen.py",
+   "desc": "motorcycles counted as 1 pcu instead of 0.7",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_pipeline.py::test_adopted_trip_generation_reproduces_hand_chain",
+   "seconds": 53.0
+  },
+  {
+   "id": "M20",
+   "file": "tia/tripgen.py",
+   "desc": "peak-hour window drops its last hour",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_tripgen_distribution.py::test_peak_hour_share_hand",
+   "seconds": 52.0
+  },
+  {
+   "id": "M21",
+   "file": "tia/distribution.py",
+   "desc": "bearing measured from east, anticlockwise",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 7,
+   "example_failure": "tests/test_tripgen_distribution.py::test_bearing_is_clockwise_from_north[-1-0-270.0]",
+   "seconds": 60.6
+  },
+  {
+   "id": "M22",
+   "file": "tia/distribution.py",
+   "desc": "sector through north never matches",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 17,
+   "example_failure": "tests/test_pipeline.py::test_adopted_trip_generation_reproduces_hand_chain",
+   "seconds": 53.0
+  },
+  {
+   "id": "M23",
+   "file": "tia/network.py",
+   "desc": "bus headway turned into frequency the wrong way",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 6,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_bus_flows_sum_services",
+   "seconds": 56.0
+  },
+  {
+   "id": "M24",
+   "file": "tia/network.py",
+   "desc": "'rest' movement takes the whole approach (flow not conserved)",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_synthetic_baseline_conserves_flow",
+   "seconds": 54.8
+  },
+  {
+   "id": "M25",
+   "file": "tia/network.py",
+   "desc": "growth compounded linearly",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_growth_factor",
+   "seconds": 62.7
+  },
+  {
+   "id": "M26",
+   "file": "tia/pipeline.py",
+   "desc": "only half the development traffic loaded",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_pipeline.py::test_scenarios_are_sums_of_their_components",
+   "seconds": 58.9
+  },
+  {
+   "id": "M27",
+   "file": "tia/ptal.py",
+   "desc": "PTAL waiting time is the full headway",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_ptal_waiting_and_edf_hand",
+   "seconds": 57.4
+  },
+  {
+   "id": "M28",
+   "file": "tia/ptal.py",
+   "desc": "PTAL gives every service at a stop full weight",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_ptal_weights_dominant_service_per_stop",
+   "seconds": 55.8
+  },
+  {
+   "id": "M29",
+   "file": "tia/ptal.py",
+   "desc": "PTAL modal preference values swapped",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 3,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_ptal_waiting_and_edf_hand",
+   "seconds": 56.3
+  },
+  {
+   "id": "M30",
+   "file": "tia/tcp.py",
+   "desc": "COP 3rd-sign distance at 50 km/h wrong",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_cop_tables_50_and_60_kmh",
+   "seconds": 54.7
+  },
+  {
+   "id": "M31",
+   "file": "tia/tcp.py",
+   "desc": "longitudinal safety buffer left out of the layout",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 1,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_layout_stations_in_order_and_hand_positions",
+   "seconds": 54.2
+  },
+  {
+   "id": "M32",
+   "file": "tia/tcp.py",
+   "desc": "merging taper at 50 km/h uses the shifting-taper length",
+   "killed": true,
+   "killed_without_snapshot": true,
+   "failing_tests": 2,
+   "example_failure": "tests/test_network_ptal_tcp.py::test_cop_tables_50_and_60_kmh",
+   "seconds": 57.4
+  }
+ ]
+}
