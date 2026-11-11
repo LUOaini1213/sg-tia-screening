@@ -59,12 +59,13 @@ def dist_poi(lon, lat):
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """SHA-256 of the file with line endings normalised to LF, so the hash does not depend on the checkout."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def write_csv(name, rows, fields):
     with open(OUT / name, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -108,7 +109,7 @@ def build_site():
         cents.append({"planning_area": p["PLN_AREA_N"], "region": p["REGION_N"], "x": round(c.x, 1),
                       "y": round(c.y, 1)})
     ctx["poi_svy21"] = [round(POI_XY[0], 1), round(POI_XY[1], 1)]
-    (OUT / "site_context.json").write_text(json.dumps(ctx, indent=1), encoding="utf-8")
+    (OUT / "site_context.json").write_text(json.dumps(ctx, indent=1), encoding="utf-8", newline="\n")
     write_csv("workplace_pa_centroids.csv", sorted(cents, key=lambda r: r["planning_area"]),
               ["planning_area", "region", "x", "y"])
     return ctx

@@ -22,12 +22,12 @@ def main() -> None:
     R = pipeline.run()
     summary = report.write_results(R)
     names = figures.all_figures(R, ROOT / "results" / "figures")
-    (ROOT / "REPORT.md").write_text(report.render_report(R), encoding="utf-8")
+    (ROOT / "REPORT.md").write_text(report.render_report(R), encoding="utf-8", newline="\n")
     mpath = ROOT / "results" / "mutation_report.json"
     mutation = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else None
     n_tests = mutation.get("baseline_tests") if mutation else None
     template = (ROOT / "docs" / "README.template.md").read_text(encoding="utf-8")
-    (ROOT / "README.md").write_text(report.render_readme(R, summary, template, mutation, n_tests), encoding="utf-8")
+    (ROOT / "README.md").write_text(report.render_readme(R, summary, template, mutation, n_tests), encoding="utf-8", newline="\n")
     tg = R["trip_generation"]["adopted"]["pcu"]
     print(f"trips AM {tg['AM']['out']:.0f} out / {tg['AM']['in']:.0f} in, PM {tg['PM']['out']:.0f} out / "
           f"{tg['PM']['in']:.0f} in (pcu/h)")

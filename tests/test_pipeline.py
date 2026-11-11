@@ -15,7 +15,7 @@ def test_inputs_match_manifest():
     on_disk = {p.name for p in (ROOT / "data" / "inputs").iterdir() if p.name != "manifest.csv"}
     assert {r["file"] for r in local} == on_disk
     for r in local:
-        data = (ROOT / "data" / "inputs" / r["file"]).read_bytes()
+        data = (ROOT / "data" / "inputs" / r["file"]).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(data).hexdigest() == r["sha256"], r["file"]
 
 

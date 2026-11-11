@@ -50,7 +50,7 @@ def _round(o):
 
 
 def _json(path: Path, obj) -> None:
-    path.write_text(json.dumps(_round(obj), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(_round(obj), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def table(header: list[str], rows: list[list], align: str | None = None) -> str:
