@@ -1,0 +1,23 @@
+{
+ "shares": {
+  "S": 0.5559,
+  "W": 0.1777,
+  "E": 0.1249,
+  "SE": 0.1415
+ },
+ "matched_commuters": 116911.0,
+ "unmatched": [
+  {
+   "workplace": "Other Planning Areas or Outside Singapore",
+   "commuters": 1338.0
+  },
+  {
+   "workplace": "No Fixed Location for Work",
+   "commuters": 7831.0
+  },
+  {
+   "workplace": "Works from Home",
+   "commuters": 0.0
+  }
+ ]
+}

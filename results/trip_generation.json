@@ -1,0 +1,129 @@
+{
+ "units": 930,
+ "gfa_per_unit_m2": 85.2043,
+ "employed_per_household": 1.616,
+ "mode_shares": {
+  "Public Bus Only": 0.0853,
+  "Rail (MRT/LRT) Only": 0.1512,
+  "Rail (MRT/LRT) & Public Bus Only": 0.1898,
+  "Combination of Rail (MRT/LRT) and/or Public Bus, with Other Modes": 0.0219,
+  "Taxi/Private Hire Car Only": 0.0507,
+  "Car Only": 0.3932,
+  "Private Chartered Bus/Van Only": 0.0089,
+  "Lorry/Pickup Only": 0.0029,
+  "Motorcycle/Scooter Only": 0.0084,
+  "Others": 0.0102,
+  "No Transport Required": 0.0774
+ },
+ "am_peak_hour": {
+  "hour": 8,
+  "share": 0.2538,
+  "peak_count": 4354.0,
+  "window_count": 17158.0
+ },
+ "pm_peak_hour": {
+  "hour": 18,
+  "share": 0.1857,
+  "peak_count": 4058.0,
+  "window_count": 21854.0
+ },
+ "am_att_per_gen": 0.4992,
+ "pm_gen_per_att": 0.71,
+ "adopted": {
+  "units": 930,
+  "employed_residents": 1502.9103,
+  "commuters_by_mode": {
+   "Public Bus Only": 128.1558,
+   "Rail (MRT/LRT) Only": 227.2447,
+   "Rail (MRT/LRT) & Public Bus Only": 285.3252,
+   "Combination of Rail (MRT/LRT) and/or Public Bus, with Other Modes": 32.9732,
+   "Taxi/Private Hire Car Only": 76.2174,
+   "Car Only": 590.9653,
+   "Private Chartered Bus/Van Only": 13.4244,
+   "Lorry/Pickup Only": 4.3516,
+   "Motorcycle/Scooter Only": 12.6005,
+   "Others": 15.2951,
+   "No Transport Required": 116.3526
+  },
+  "commuter_vehicles_by_mode": {
+   "Car Only": 590.9653,
+   "Taxi/Private Hire Car Only": 76.2174,
+   "Motorcycle/Scooter Only": 12.6005,
+   "Lorry/Pickup Only": 4.3516
+  },
+  "commuter_pcu": 682.5304,
+  "pt_commuters": 673.6989,
+  "pt_persons_am_peak": 170.9573,
+  "pt_persons_pm_peak": 125.097,
+  "pcu": {
+   "AM": {
+    "out": 173.1983,
+    "in": 86.4615
+   },
+   "PM": {
+    "out": 89.9895,
+    "in": 126.7369
+   }
+  },
+  "rate_per_unit": {
+   "am_gen": 0.1862,
+   "am_att": 0.093,
+   "pm_gen": 0.0968,
+   "pm_att": 0.1363
+  }
+ },
+ "benchmarks_pcu_h": {
+  "TPDM R(A) 80 m2 mean": {
+   "AM": {
+    "out": 98.394,
+    "in": 56.265
+   },
+   "PM": {
+    "out": 39.618,
+    "in": 54.87
+   }
+  },
+  "TPDM R(A) 80 m2 upper": {
+   "AM": {
+    "out": 128.247,
+    "in": 84.165
+   },
+   "PM": {
+    "out": 52.359,
+    "in": 64.077
+   }
+  },
+  "TPDM R(B) 100 m2 mean": {
+   "AM": {
+    "out": 175.491,
+    "in": 87.606
+   },
+   "PM": {
+    "out": 80.166,
+    "in": 112.902
+   }
+  },
+  "TPDM R(B) 100 m2 upper": {
+   "AM": {
+    "out": 204.879,
+    "in": 113.367
+   },
+   "PM": {
+    "out": 103.695,
+    "in": 145.359
+   }
+  }
+ },
+ "committed_units": 1060,
+ "committed_pcu_h": {
+  "AM": {
+   "out": 197.4089,
+   "in": 98.5475
+  },
+  "PM": {
+   "out": 102.5686,
+   "in": 144.4528
+  }
+ },
+ "tia_required_by_units": true
+}

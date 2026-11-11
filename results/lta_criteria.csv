@@ -1,0 +1,13 @@
+peak,junction,scenario,max_cycles_to_clear,clears_within_3_cycles,delay_increase_s,delay_increase_cycles,delay_increase_under_1_cycle
+AM,J1,future_dev_fixed,0.9324,True,4.2777,0.0475,True
+AM,J1,future_dev_opt,0.5952,True,5.017,0.0557,True
+AM,J2,future_dev_fixed,0.7457,True,1.2598,0.014,True
+AM,J2,future_dev_opt,0.676,True,1.2804,0.0142,True
+AM,J3,future_dev_fixed,0.8126,True,1.0591,0.0081,True
+AM,J3,future_dev_opt,0.7878,True,1.1643,0.009,True
+PM,J1,future_dev_fixed,1.7761,True,4.8996,0.0544,True
+PM,J1,future_dev_opt,0.8797,True,4.1688,0.0463,True
+PM,J2,future_dev_fixed,0.8046,True,1.1162,0.0124,True
+PM,J2,future_dev_opt,0.781,True,1.209,0.0134,True
+PM,J3,future_dev_fixed,0.825,True,0.7817,0.0071,True
+PM,J3,future_dev_opt,0.7509,True,2.751,0.0229,True

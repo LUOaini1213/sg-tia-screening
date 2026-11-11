@@ -1,0 +1,161 @@
+{
+ "with_detour_factor": {
+  "access_index": 2.6055,
+  "ptal": "1b",
+  "services": [
+   {
+    "service": "rail at Lorong Chuan Mrt Station",
+    "mode": "rail",
+    "sap": "LORONG CHUAN MRT STATION",
+    "walk_m": 734.7302,
+    "per_hour": 20,
+    "exit": "Exit B",
+    "edf": 2.6055,
+    "weight": 1.0,
+    "ai": 2.6055
+   }
+  ],
+  "detour_factor": 1.3
+ },
+ "straight_line": {
+  "access_index": 20.1602,
+  "ptal": "5",
+  "services": [
+   {
+    "service": "rail at Lorong Chuan Mrt Station",
+    "mode": "rail",
+    "sap": "LORONG CHUAN MRT STATION",
+    "walk_m": 565.1771,
+    "per_hour": 20,
+    "exit": "Exit B",
+    "edf": 3.1933,
+    "weight": 1.0,
+    "ai": 3.1933
+   },
+   {
+    "service": "45",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 7.0588,
+    "edf": 2.916,
+    "weight": 1.0,
+    "ai": 2.916
+   },
+   {
+    "service": "58",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 7.0588,
+    "edf": 2.916,
+    "weight": 0.5,
+    "ai": 1.458
+   },
+   {
+    "service": "53",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 6.6667,
+    "edf": 2.8469,
+    "weight": 0.5,
+    "ai": 1.4234
+   },
+   {
+    "service": "22",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 6.3158,
+    "edf": 2.7809,
+    "weight": 0.5,
+    "ai": 1.3904
+   },
+   {
+    "service": "24",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 6.3158,
+    "edf": 2.7809,
+    "weight": 0.5,
+    "ai": 1.3904
+   },
+   {
+    "service": "135",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 5.7143,
+    "edf": 2.6577,
+    "weight": 0.5,
+    "ai": 1.3289
+   },
+   {
+    "service": "136",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 5.2174,
+    "edf": 2.545,
+    "weight": 0.5,
+    "ai": 1.2725
+   },
+   {
+    "service": "133",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 5.0,
+    "edf": 2.4921,
+    "weight": 0.5,
+    "ai": 1.2461
+   },
+   {
+    "service": "159",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 4.6154,
+    "edf": 2.3927,
+    "weight": 0.5,
+    "ai": 1.1964
+   },
+   {
+    "service": "853M",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 4.1379,
+    "edf": 2.2577,
+    "weight": 0.5,
+    "ai": 1.1288
+   },
+   {
+    "service": "156",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 4.0,
+    "edf": 2.216,
+    "weight": 0.5,
+    "ai": 1.108
+   },
+   {
+    "service": "853",
+    "mode": "bus",
+    "sap": "66099",
+    "walk_m": 363.0361,
+    "per_hour": 4.0,
+    "edf": 2.216,
+    "weight": 0.5,
+    "ai": 1.108
+   }
+  ],
+  "detour_factor": 1.0
+ },
+ "nearest_bus_stop_crow_fly_m": 363.0361,
+ "nearest_mrt_exit_crow_fly_m": 565.1771,
+ "nearest_mrt_exit": "Lorong Chuan Mrt Station Exit B"
+}

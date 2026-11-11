@@ -1,0 +1,127 @@
+{
+ "layout": {
+  "speed_kmh": 50,
+  "taper_m": 40,
+  "longitudinal_buffer_m": 10,
+  "end_taper_m": 20,
+  "lateral_buffer_m": {
+   "desirable": 0.5,
+   "absolute": 0.3
+  },
+  "sign_distance_before_taper_m": {
+   "S1": 240,
+   "S2": 180,
+   "S3": 120
+  },
+  "stations": {
+   "S1": 132.5769,
+   "S2": 192.5769,
+   "S3": 252.5769,
+   "LSM1": 372.5769,
+   "LSM2": 412.5769,
+   "buffer_start": 412.5769,
+   "work_start": 422.5769,
+   "INFO": 422.5769,
+   "work_end": 452.5769,
+   "end_taper_end": 472.5769,
+   "END": 502.5769
+  },
+  "zone_lengths_m": {
+   "advance_warning": 240,
+   "transition": 40,
+   "buffer": 10,
+   "work_area": 30,
+   "termination": 50,
+   "total": 370.0
+  },
+  "device_spacing_m": 6.0,
+  "devices": {
+   "taper_cones": 7,
+   "longitudinal_delineators": 7,
+   "end_taper_cones": 4,
+   "rotating_lamps": 2,
+   "flashing_lamps": 1
+  }
+ },
+ "route_length_m": 602.3861,
+ "carriageway_start_chainage_m": 172.5769,
+ "stop_line_chainage_m": 602.3861,
+ "demand_pcu_h": {
+  "AM": 279.8391,
+  "PM": 288.0366
+ },
+ "queue_m": {
+  "AM": 21.1607,
+  "PM": 21.7002
+ },
+ "checks": [
+  {
+   "check": "First warning sign lies on the approach route",
+   "value": "S1 at chainage 133 m (route starts at 0 m)",
+   "ok": true
+  },
+  {
+   "check": "Layout ends before the downstream stop line",
+   "value": "END sign at 503 m, stop line at 602 m",
+   "ok": true
+  },
+  {
+   "check": "Queue from the downstream signal stays clear of the work zone (AM peak)",
+   "value": "queue 21 m per lane, 130 m between the end taper and the stop line",
+   "ok": true
+  },
+  {
+   "check": "Queue from the downstream signal stays clear of the work zone (PM peak)",
+   "value": "queue 22 m per lane, 130 m between the end taper and the stop line",
+   "ok": true
+  },
+  {
+   "check": "One open lane carries the demand (AM peak)",
+   "value": "280 pcu/h against 1600 pcu/h, v/c 0.17",
+   "ok": true
+  },
+  {
+   "check": "One open lane carries the demand (PM peak)",
+   "value": "288 pcu/h against 1600 pcu/h, v/c 0.18",
+   "ok": true
+  }
+ ],
+ "signs": [
+  {
+   "id": "S1",
+   "sign": "CAUTION sign with amber rotating lamp",
+   "basis": "COP Table 3-4, 1st sign: alerts road users to the work zone"
+  },
+  {
+   "id": "S2",
+   "sign": "WORKS AHEAD sign with the organisation's logo",
+   "basis": "COP Table 3-4, 2nd sign: nature of the work ahead"
+  },
+  {
+   "id": "S3",
+   "sign": "Lane status sign: left lane closed, merge right",
+   "basis": "COP Table 3-5, 3rd sign: the action to be taken"
+  },
+  {
+   "id": "LSM1",
+   "sign": "Lateral shift marker (chevron) with rotating lamp at the start of the taper",
+   "basis": "COP Fig. 3.1 transition area; COP 4-4.2: at least two markers in view"
+  },
+  {
+   "id": "LSM2",
+   "sign": "Lateral shift marker with flashing lamp at the end of the taper",
+   "basis": "COP Appendix II, generic layout"
+  },
+  {
+   "id": "INFO",
+   "sign": "Project information signboard: type of works, completion date, contact",
+   "basis": "COP Fig. 3.1 buffer space; Appendix II"
+  },
+  {
+   "id": "END",
+   "sign": "END OF WORK ZONE sign",
+   "basis": "COP Table 3-7: 30 m after the end taper, for long-term works"
+  }
+ ],
+ "peak_hours": "6.00am to 9.30am and 5.00pm to 8.00pm, Monday to Saturday"
+}
