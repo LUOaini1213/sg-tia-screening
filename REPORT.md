@@ -224,7 +224,7 @@ The analysis above sends every trip of the three Chuan Grove sites through J1. T
 | PM | all trips through J1 (adopted) | 217 | 0.73 | 1.01 | 0.80 |
 | PM | southern trips by Chuan Lane | 96 | 0.68 | 1.01 | 0.72 |
 
-The right turn from Lorong Chuan into Chuan Grove serves the other three gateways, so in the PM peak it still reaches x = 1.01 with the base timings. The re-optimised J1 is less loaded than reported above. The Chuan Lane / Lorong Chuan junction, which would then carry up to 144 pcu/h from this site in the AM peak plus the traffic of the two committed sites, is not analysed; a real TIA would have to include it.
+The right turn from Lorong Chuan into Chuan Grove serves the other three gateways, so in the PM peak it still reaches x = 1.01 with the base timings. That assumes none of those drivers divert: OSM also tags a right-turn lane from southbound Lorong Chuan into Chuan Lane (way 630845901), so some could, and this is not tested. The re-optimised J1 is less loaded than reported above. The Chuan Lane / Lorong Chuan junction, which would then carry up to 144 pcu/h from this site in the AM peak plus the traffic of the two committed sites, is not analysed; a real TIA would have to include it.
 
 ## 7. Mitigation and recommendations
 

@@ -460,8 +460,9 @@ def render_report(R: dict) -> str:
                 f2(r["max_x_future_dev_fixed"]), f2(r["max_x_future_dev_opt"])]
                for r in sorted(R["chuan_lane"], key=lambda r: r["peak"])], "llrrrr"))
     add(f"\nThe right turn from Lorong Chuan into Chuan Grove serves the other three gateways, so in the PM peak it "
-        f"still reaches x = {f2(cl['PM']['max_x_future_dev_fixed'])} with the base timings. The re-optimised J1 is less loaded "
-        f"than reported above. The Chuan Lane / Lorong Chuan junction, which would then carry up to "
+        f"still reaches x = {f2(cl['PM']['max_x_future_dev_fixed'])} with the base timings. That assumes none of those "
+        f"drivers divert: OSM also tags a right-turn lane from southbound Lorong Chuan into Chuan Lane (way 630845901), so "
+        f"some could, and this is not tested. The re-optimised J1 is less loaded than reported above. The Chuan Lane / Lorong Chuan junction, which would then carry up to "
         f"{f0((pcu['AM']['out'] + pcu['AM']['in']) * dist['shares']['S'])} pcu/h from this site in the AM peak plus the "
         f"traffic of the two committed sites, is not analysed; a real TIA would have to include it.\n")
 

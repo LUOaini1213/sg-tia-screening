@@ -4,7 +4,7 @@
 
 > **Read this first.** This is a personal learning project. It is a screening study, **not an LTA submission**, not a TIA prepared by a registered TIA consultancy, and not professional advice. It has not been scoped with or reviewed by LTA. **No traffic counts were surveyed: the background turning volumes are synthetic** (made up by the author and labelled as such in `config/baseline_synthetic.json`). The site, its planning parameters, the road layout, the bus services, the Census figures and the speed observations are real public data. Conclusions are stated only as strongly as that mix allows.
 
-**Result.** The site sends out 173 pcu/h in the AM peak and draws in 127 in the PM peak. With the synthetic background and re-optimised signals, no lane group at the three junctions goes above x = 0.89; with the future-base timings kept, one right turn reaches x = 1.01 in the PM peak. The busiest junction is near capacity before any site traffic, so a real count decides the answer, not this study.
+**Result.** The site sends out 173 pcu/h in the AM peak and draws in 127 in the PM peak. With the synthetic background and re-optimised signals, no lane group at the three junctions goes above x = 0.89; with the future-base timings kept, one right turn reaches x = 1.01 in the PM peak. In this model the busiest junction is near capacity before any site traffic is added, and that comes from the synthetic background, so a real count decides the answer, not this study.
 
 <!-- README.md is generated from docs/README.template.md by scripts/run_all.py. Do not edit README.md by hand. -->
 
