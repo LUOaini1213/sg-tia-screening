@@ -1,5 +1,5 @@
 {
- "baseline_tests": 86,
+ "baseline_tests": 88,
  "total": 32,
  "killed": 32,
  "survived": 0,
@@ -13,7 +13,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_signal.py::test_choose_cycle_rounds_up_and_respects_lta_range",
-   "seconds": 22.3
+   "seconds": 1.0
   },
   {
    "id": "M02",
@@ -23,7 +23,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_signal.py::test_choose_cycle_rounds_up_and_respects_lta_range",
-   "seconds": 23.3
+   "seconds": 1.0
   },
   {
    "id": "M03",
@@ -33,7 +33,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 1,
    "example_failure": "tests/test_signal.py::test_choose_cycle_rounds_up_and_respects_lta_range",
-   "seconds": 28.9
+   "seconds": 0.9
   },
   {
    "id": "M04",
@@ -43,7 +43,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 4,
    "example_failure": "tests/test_signal.py::test_analyse_junction_hand",
-   "seconds": 20.4
+   "seconds": 1.0
   },
   {
    "id": "M05",
@@ -53,7 +53,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_signal.py::test_analyse_junction_hand",
-   "seconds": 27.1
+   "seconds": 0.9
   },
   {
    "id": "M06",
@@ -63,7 +63,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 12,
    "example_failure": "tests/test_pipeline.py::test_reoptimised_timing_is_no_worse_than_keeping_base_timing",
-   "seconds": 24.2
+   "seconds": 1.0
   },
   {
    "id": "M07",
@@ -73,7 +73,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 1,
    "example_failure": "tests/test_signal.py::test_webster_delay_hand",
-   "seconds": 66.9
+   "seconds": 0.9
   },
   {
    "id": "M08",
@@ -83,7 +83,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 1,
    "example_failure": "tests/test_signal.py::test_webster_delay_hand",
-   "seconds": 65.4
+   "seconds": 0.9
   },
   {
    "id": "M09",
@@ -93,7 +93,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_signal.py::test_hcm_delay_oversaturated_hand",
-   "seconds": 76.4
+   "seconds": 0.9
   },
   {
    "id": "M10",
@@ -103,7 +103,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_signal.py::test_hcm_delay_oversaturated_hand",
-   "seconds": 66.7
+   "seconds": 0.9
   },
   {
    "id": "M11",
@@ -113,7 +113,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_signal.py::test_akcelik_overflow_queue_hand",
-   "seconds": 72.9
+   "seconds": 0.9
   },
   {
    "id": "M12",
@@ -123,7 +123,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_signal.py::test_akcelik_overflow_queue_hand",
-   "seconds": 65.8
+   "seconds": 0.9
   },
   {
    "id": "M13",
@@ -133,7 +133,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_signal.py::test_turn_factors_hcm_mirrored_for_left_hand_traffic",
-   "seconds": 68.6
+   "seconds": 0.9
   },
   {
    "id": "M14",
@@ -143,7 +143,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_signal.py::test_analyse_junction_fixed_timing_is_respected",
-   "seconds": 63.6
+   "seconds": 0.9
   },
   {
    "id": "M15",
@@ -153,7 +153,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_signal.py::test_pedestrian_minimum_green_hcm",
-   "seconds": 64.7
+   "seconds": 0.9
   },
   {
    "id": "M16",
@@ -163,7 +163,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_pipeline.py::test_reoptimised_timing_is_no_worse_than_keeping_base_timing",
-   "seconds": 60.7
+   "seconds": 0.9
   },
   {
    "id": "M17",
@@ -173,7 +173,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 4,
    "example_failure": "tests/test_pipeline.py::test_adopted_trip_generation_reproduces_hand_chain",
-   "seconds": 58.4
+   "seconds": 1.0
   },
   {
    "id": "M18",
@@ -183,7 +183,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 1,
    "example_failure": "tests/test_tripgen_distribution.py::test_first_principles_hand",
-   "seconds": 58.9
+   "seconds": 0.9
   },
   {
    "id": "M19",
@@ -193,7 +193,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_pipeline.py::test_adopted_trip_generation_reproduces_hand_chain",
-   "seconds": 53.0
+   "seconds": 1.0
   },
   {
    "id": "M20",
@@ -203,7 +203,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_tripgen_distribution.py::test_peak_hour_share_hand",
-   "seconds": 52.0
+   "seconds": 0.9
   },
   {
    "id": "M21",
@@ -213,7 +213,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 7,
    "example_failure": "tests/test_tripgen_distribution.py::test_bearing_is_clockwise_from_north[-1-0-270.0]",
-   "seconds": 60.6
+   "seconds": 1.0
   },
   {
    "id": "M22",
@@ -221,9 +221,9 @@
    "desc": "sector through north never matches",
    "killed": true,
    "killed_without_snapshot": true,
-   "failing_tests": 17,
+   "failing_tests": 19,
    "example_failure": "tests/test_pipeline.py::test_adopted_trip_generation_reproduces_hand_chain",
-   "seconds": 53.0
+   "seconds": 1.1
   },
   {
    "id": "M23",
@@ -231,9 +231,9 @@
    "desc": "bus headway turned into frequency the wrong way",
    "killed": true,
    "killed_without_snapshot": true,
-   "failing_tests": 6,
+   "failing_tests": 7,
    "example_failure": "tests/test_network_ptal_tcp.py::test_bus_flows_sum_services",
-   "seconds": 56.0
+   "seconds": 1.0
   },
   {
    "id": "M24",
@@ -243,7 +243,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_network_ptal_tcp.py::test_synthetic_baseline_conserves_flow",
-   "seconds": 54.8
+   "seconds": 1.0
   },
   {
    "id": "M25",
@@ -253,7 +253,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 3,
    "example_failure": "tests/test_network_ptal_tcp.py::test_growth_factor",
-   "seconds": 62.7
+   "seconds": 1.0
   },
   {
    "id": "M26",
@@ -263,7 +263,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_pipeline.py::test_scenarios_are_sums_of_their_components",
-   "seconds": 58.9
+   "seconds": 0.9
   },
   {
    "id": "M27",
@@ -271,9 +271,9 @@
    "desc": "PTAL waiting time is the full headway",
    "killed": true,
    "killed_without_snapshot": true,
-   "failing_tests": 3,
+   "failing_tests": 4,
    "example_failure": "tests/test_network_ptal_tcp.py::test_ptal_waiting_and_edf_hand",
-   "seconds": 57.4
+   "seconds": 1.0
   },
   {
    "id": "M28",
@@ -281,9 +281,9 @@
    "desc": "PTAL gives every service at a stop full weight",
    "killed": true,
    "killed_without_snapshot": true,
-   "failing_tests": 2,
+   "failing_tests": 3,
    "example_failure": "tests/test_network_ptal_tcp.py::test_ptal_weights_dominant_service_per_stop",
-   "seconds": 55.8
+   "seconds": 0.9
   },
   {
    "id": "M29",
@@ -291,9 +291,9 @@
    "desc": "PTAL modal preference values swapped",
    "killed": true,
    "killed_without_snapshot": true,
-   "failing_tests": 3,
+   "failing_tests": 4,
    "example_failure": "tests/test_network_ptal_tcp.py::test_ptal_waiting_and_edf_hand",
-   "seconds": 56.3
+   "seconds": 1.0
   },
   {
    "id": "M30",
@@ -303,7 +303,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 2,
    "example_failure": "tests/test_network_ptal_tcp.py::test_cop_tables_50_and_60_kmh",
-   "seconds": 54.7
+   "seconds": 0.9
   },
   {
    "id": "M31",
@@ -313,7 +313,7 @@
    "killed_without_snapshot": true,
    "failing_tests": 1,
    "example_failure": "tests/test_network_ptal_tcp.py::test_layout_stations_in_order_and_hand_positions",
-   "seconds": 54.2
+   "seconds": 0.9
   },
   {
    "id": "M32",
@@ -321,9 +321,9 @@
    "desc": "merging taper at 50 km/h uses the shifting-taper length",
    "killed": true,
    "killed_without_snapshot": true,
-   "failing_tests": 2,
+   "failing_tests": 3,
    "example_failure": "tests/test_network_ptal_tcp.py::test_cop_tables_50_and_60_kmh",
-   "seconds": 57.4
+   "seconds": 0.9
   }
  ]
 }

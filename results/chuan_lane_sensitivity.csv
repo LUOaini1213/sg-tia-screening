@@ -1,0 +1,5 @@
+case,peak,junction,development_pcu_h,max_x_future_base,max_x_future_dev_fixed,max_x_future_dev_opt
+all trips through J1 (adopted),AM,J1,259.6598,0.5843,0.8112,0.6713
+all trips through J1 (adopted),PM,J1,216.7264,0.7281,1.0092,0.7966
+southern trips by Chuan Lane,AM,J1,115.3279,0.558,0.7746,0.6146
+southern trips by Chuan Lane,PM,J1,96.259,0.6841,1.0092,0.7241

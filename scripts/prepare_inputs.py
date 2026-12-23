@@ -96,7 +96,7 @@ def build_site():
                                               for g in (union_svy.geoms if union_svy.geom_type == "MultiPolygon"
                                                         else [union_svy])]}}
     (OUT / "site.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [feat]}, indent=1),
-                                      encoding="utf-8")
+                                      encoding="utf-8", newline="\n")
     pa = json.loads((RAW / "mp2019_planning_area.geojson").read_text(encoding="utf-8"))
     ctx = {}
     cents = []
@@ -130,7 +130,7 @@ def build_osm():
             sig.append({"osm_node_id": e["id"], "lat": e["lat"], "lon": e["lon"], "x": x, "y": y})
     (OUT / "osm_roads.geojson").write_text(json.dumps({
         "type": "FeatureCollection", "attribution": "(c) OpenStreetMap contributors, ODbL 1.0",
-        "osm_base": d.get("osm3s", {}).get("timestamp_osm_base"), "features": feats}), encoding="utf-8")
+        "osm_base": d.get("osm3s", {}).get("timestamp_osm_base"), "features": feats}), encoding="utf-8", newline="\n")
     write_csv("osm_signals.csv", sig, ["osm_node_id", "lat", "lon", "x", "y"])
 
 

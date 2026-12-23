@@ -46,6 +46,7 @@
  "route_length_m": 602.3861,
  "carriageway_start_chainage_m": 172.5769,
  "stop_line_chainage_m": 602.3861,
+ "chuan_lane_chainage_m": 209.0971,
  "demand_pcu_h": {
   "AM": 279.8391,
   "PM": 288.0366

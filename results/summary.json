@@ -273,5 +273,81 @@
    "ptal": "5"
   }
  },
+ "chuan_lane": [
+  {
+   "case": "all trips through J1 (adopted)",
+   "peak": "AM",
+   "junction": "J1",
+   "development_pcu_h": 259.6598,
+   "max_x_future_base": 0.5843,
+   "max_x_future_dev_fixed": 0.8112,
+   "max_x_future_dev_opt": 0.6713
+  },
+  {
+   "case": "all trips through J1 (adopted)",
+   "peak": "PM",
+   "junction": "J1",
+   "development_pcu_h": 216.7264,
+   "max_x_future_base": 0.7281,
+   "max_x_future_dev_fixed": 1.0092,
+   "max_x_future_dev_opt": 0.7966
+  },
+  {
+   "case": "southern trips by Chuan Lane",
+   "peak": "AM",
+   "junction": "J1",
+   "development_pcu_h": 115.3279,
+   "max_x_future_base": 0.558,
+   "max_x_future_dev_fixed": 0.7746,
+   "max_x_future_dev_opt": 0.6146
+  },
+  {
+   "case": "southern trips by Chuan Lane",
+   "peak": "PM",
+   "junction": "J1",
+   "development_pcu_h": 96.259,
+   "max_x_future_base": 0.6841,
+   "max_x_future_dev_fixed": 1.0092,
+   "max_x_future_dev_opt": 0.7241
+  }
+ ],
+ "ptal_sensitivity": [
+  {
+   "walk_detour_factor": 1.0,
+   "rail_trains_per_hour": 20,
+   "access_index": 20.1602,
+   "ptal": "5"
+  },
+  {
+   "walk_detour_factor": 1.1,
+   "rail_trains_per_hour": 20,
+   "access_index": 19.2864,
+   "ptal": "4"
+  },
+  {
+   "walk_detour_factor": 1.3,
+   "rail_trains_per_hour": 20,
+   "access_index": 2.6055,
+   "ptal": "1b"
+  },
+  {
+   "walk_detour_factor": 1.5,
+   "rail_trains_per_hour": 20,
+   "access_index": 0.0,
+   "ptal": "0"
+  },
+  {
+   "walk_detour_factor": 1.0,
+   "rail_trains_per_hour": 15,
+   "access_index": 19.9989,
+   "ptal": "4"
+  },
+  {
+   "walk_detour_factor": 1.3,
+   "rail_trains_per_hour": 15,
+   "access_index": 2.4971,
+   "ptal": "1a"
+  }
+ ],
  "tcp_checks_ok": true
 }

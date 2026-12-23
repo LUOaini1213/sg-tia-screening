@@ -15,7 +15,7 @@
     },
     "mp2025_gpr": "2.5",
     "access_road": "Chuan Grove",
-    "access_assumption": "assumption: all vehicular access is from Chuan Grove (the site also abuts Ang Mo Kio Avenue 1 next to the CTE interchange, where a direct access is treated as unavailable)"
+    "access_assumption": "assumption: all vehicular access is from Chuan Grove (the site also abuts Ang Mo Kio Avenue 1 next to the CTE interchange, where a direct access is treated as unavailable), and every trip uses J1; Chuan Lane, a second public road from Chuan Grove to Lorong Chuan south of J1, is left out of the main analysis and tested in REPORT.md section 6.3"
   },
   "committed_developments": [
     {
@@ -141,6 +141,7 @@
     ],
     "route_note": "chainage 0 is the start of the one-lane turning loop (OSM way 1572400227); the two-lane carriageway follows it and ends at the J1 stop line",
     "closed_carriageway_osm_way_id": 1355268582,
+    "side_road_osm_way_id": 1393690257,
     "design_speed_kmh": 50,
     "design_speed_note": "assumption: OSM carries no posted limit for Chuan Grove, so Singapore's general 50 km/h limit is used; this gives longer distances than the COP 'Local Access 40 km/h' column",
     "road_class": "minor",
