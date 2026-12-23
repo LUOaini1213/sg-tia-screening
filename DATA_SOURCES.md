@@ -66,6 +66,7 @@ OpenStreetMap lane tags were not checked on site. Where tags conflict (for examp
 | **Background turning volumes** (five entry flows, turning proportions, AM and PM) | `config/baseline_synthetic.json` | **Synthetic.** Chosen by the author to represent a moderately busy arterial corridor. Not surveyed, not derived from any count. Results are repeated over a range of multipliers |
 | Lane use, phasing, lost time, minimum green | `config/junctions.json`, `tia/params.py` | Assumed |
 | Committed developments' trip rates and access | `config/study.json` | Assumed: same per-unit rates as the site, via Chuan Grove |
+| Every trip of the three sites through J1, none by Chuan Lane | `config/junctions.json` (`paths`) | Assumed; tested in REPORT.md section 6.3 |
 | Car occupancy 1.0, opening year 2032, growth 0.5% a year | `config/study.json` | Assumed |
 | Circle Line frequency 20 trains per hour, walking detour factor 1.3 | `config/study.json` | Assumed (PTAL) |
 | Works location, lane closed, work-zone lane capacity 1,600 pcu/h | `config/study.json` | Assumed (TCP) |

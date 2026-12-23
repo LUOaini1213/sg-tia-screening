@@ -17,6 +17,7 @@ def test_inputs_match_manifest():
     for r in local:
         data = (ROOT / "data" / "inputs" / r["file"]).read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(data).hexdigest() == r["sha256"], r["file"]
+        assert len(data) == int(r["bytes"]), r["file"]
 
 
 def test_census_condo_figures_as_published(results):
@@ -127,11 +128,32 @@ def test_ptal_bounds_ordered(results):
     assert p["straight_line"]["access_index"] >= p["with_detour_factor"]["access_index"]
 
 
+def test_ptal_sensitivity_bands(results):
+    # one rail line, exit 565 m away, and 12 bus services at 363 m (straight line); the bands flip at 20.0 and 2.5
+    s = {(r["walk_detour_factor"], r["rail_trains_per_hour"]): r["ptal"] for r in results["ptal_sensitivity"]}
+    assert s == {(1.0, 20): "5", (1.1, 20): "4", (1.3, 20): "1b", (1.5, 20): "0", (1.0, 15): "4", (1.3, 15): "1a"}
+
+
+def test_chuan_lane_case_removes_only_the_southern_trips(results):
+    share_s = results["distribution"]["shares"]["S"]
+    rows = {(r["case"].split()[0], r["peak"]): r for r in results["chuan_lane"]}
+    for peak in ("AM", "PM"):
+        pcu = results["trip_generation"]["adopted"]["pcu"][peak]
+        total = pcu["out"] + pcu["in"]
+        assert rows["all", peak]["development_pcu_h"] == pytest.approx(total)
+        assert rows["southern", peak]["development_pcu_h"] == pytest.approx(total * (1 - share_s))
+        base = results["junctions"][peak]["J1"]
+        assert rows["all", peak]["max_x_future_dev_opt"] == pytest.approx(base["future_dev_opt"]["max_x"])
+        assert rows["southern", peak]["max_x_future_dev_opt"] < rows["all", peak]["max_x_future_dev_opt"]
+
+
 def test_tcp_fits_the_route(results):
     t = results["tcp"]
     st = t["layout"]["stations"]
     assert st["S1"] >= 0.0 and st["END"] <= t["stop_line_chainage_m"]
     assert all(c["ok"] for c in t["checks"])
+    # Chuan Lane joins between the second and the third sign, as REPORT.md section 8 says
+    assert st["S2"] < t["chuan_lane_chainage_m"] < st["S3"]
 
 
 def _close(a, b, path="summary"):

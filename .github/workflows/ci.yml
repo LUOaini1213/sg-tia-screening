@@ -26,4 +26,9 @@ jobs:
       - name: "Regenerate results and check they match the committed ones"
         run: |
           python scripts/run_all.py
-          git diff --stat --exit-code -- REPORT.md README.md
+          git diff --stat --exit-code -- REPORT.md README.md 'results/*.csv' 'results/*.json'
+
+      - name: "Check the README test count against the suite"
+        run: |
+          n=$(python -m pytest --collect-only -q -o addopts= | grep -c '::')
+          grep -q "^$n tests\. " README.md

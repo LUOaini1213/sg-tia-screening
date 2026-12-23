@@ -8,10 +8,10 @@
 
 - **Development.** URA's Chuan Grove site (2H2026 GLS Reserve List): 31,696 m2, maximum GFA 79,240 m2, about 930 homes. At 700 or more condominium units LTA's Annex A requires a TIA; three junctions put it in the Addendum's Type 1 class (five or fewer).
 - **Trips.** Estimated from first principles with Census 2020 and DataMall data: **173 pcu/h out and 86 in during the AM peak hour, 90 out and 127 in during the PM peak hour**. Hong Kong's published rates give 98 to 205 pcu/h out in the AM peak depending on the parking class, so the adopted figure sits near the top of that range.
-- **Distribution.** 56% of car trips use Lorong Chuan south towards Braddell Road and the CTE, 18% Ang Mo Kio Avenue 1 west, 12% Lorong Chuan east and 14% Serangoon Avenue 3. All site traffic passes junction J1.
-- **Junctions (with synthetic background).** With signal timings re-optimised, every lane group stays at or below a degree of saturation of 0.89, and both LTA criteria are met at all three junctions in both peaks (delay increase at most 5.0 s against a limit of one cycle). If the future-base timings are kept, the right turn from Lorong Chuan into Chuan Grove (J1, PM peak) reaches x = 1.01; giving it 1.9 s more green brings it to 0.80.
-- **What drives the answer is the background, not the site.** J3 (Ang Mo Kio Avenue 1) is at x = 0.88 in the AM future base before any site traffic, and the development adds 0.01. At the longest cycle in LTA's range (150 s), J3 passes 0.90 once the synthetic background is 3% higher than assumed. A real classified count at J3 is the first thing this study would need.
-- **Public transport.** The LTA PTAL comes out between **1b** and **5** depending only on how walking distance is measured: the Ang Mo Kio Avenue 1 bus stops are 363 m from the site centre in a straight line, right at the 400 m limit. A direct pedestrian link towards those stops would be the most useful Walk Cycle Plan measure.
+- **Distribution.** 56% of car trips use Lorong Chuan south towards Braddell Road and the CTE, 18% Ang Mo Kio Avenue 1 west, 12% Lorong Chuan east and 14% Serangoon Avenue 3. All site traffic is assumed to pass junction J1; Chuan Lane, a second public road from Chuan Grove to Lorong Chuan south of J1, is not used (Section 6.3).
+- **Junctions (with synthetic background).** With signal timings re-optimised, every lane group stays at or below a degree of saturation of 0.89, and both LTA criteria are met at all three junctions in both peaks (delay increase at most 5.0 s against a limit of one cycle). If the future-base timings are kept, the right turn from Lorong Chuan into Chuan Grove (J1, PM peak) reaches x = 1.01; giving it 1.9 s more green brings it to 0.80. Both LTA criteria, as this study tests them, are also met with the base timings, so a pass here does not show spare capacity.
+- **What drives the answer is the background, not the site.** J3 (Ang Mo Kio Avenue 1) is at x = 0.88 in the AM future base before any site traffic, and the development adds 0.01. At the longest cycle in LTA's range (150 s), J3 with the development stays at or below 0.90 only while the synthetic background is no more than 3% higher than assumed. A real classified count at J3 is the first thing this study would need.
+- **Public transport.** The LTA PTAL comes out between **1b** and **5** depending on how walking distance is measured (and both values sit close to a band edge, Section 9): the Ang Mo Kio Avenue 1 bus stops are 363 m from the site centre in a straight line, right at the 400 m limit. A direct pedestrian link towards those stops would be the most useful Walk Cycle Plan measure.
 - **Construction.** A kerbside lane closure on Chuan Grove laid out to the LTA Code of Practice for Traffic Control at Work Zone needs 370 m from the first warning sign to the End of Work Zone sign at 50 km/h, and fits between the cul-de-sac and the J1 stop line (Section 8).
 
 ## 2. Proposed development and site
@@ -31,7 +31,7 @@
 
 The site polygon is the union of the Master Plan 2025 residential parcels with GPR 2.5 within 150 m of the point encoded in URA's site-location-plan link. URA does not publish the lot boundary, so the polygon is for drawing only; no result depends on its exact shape except the PTAL distances.
 
-**Committed developments.** Two earlier GLS sites on Chuan Grove were sold in 2025: about 555 units (launched in URA pr24-57) and about 505 units (launched in URA pr25-23); OpenStreetMap marks the first as under construction. Their traffic is included in the future base at the same per-unit rates as the site and is assumed to use Chuan Grove and J1 as well. Other developments in the area (for example the Chuan Park condominium east of Lorong Chuan) are only in the background growth.
+**Committed developments.** Two earlier GLS sites on Chuan Grove were sold in 2025: about 555 units (launched in URA pr24-57) and about 505 units (launched in URA pr25-23). Their traffic is included in the future base at the same per-unit rates as the site and is assumed to use Chuan Grove and J1 as well (Section 6.3 tests Chuan Lane). Other developments in the area (for example the Chuan Park condominium east of Lorong Chuan) are only in the background growth.
 
 ![Site, study junctions and public transport](results/figures/site_context.png)
 
@@ -179,6 +179,7 @@ There is no survey of a similar development to copy (LTA s5.3), so the distribut
 | PM | J2 | With development, re-optimised | 0.78 | yes | 1.2 | 0.01 | yes |
 | PM | J3 | With development, base timings | 0.82 | yes | 0.8 | 0.01 | yes |
 | PM | J3 | With development, re-optimised | 0.75 | yes | 2.8 | 0.02 | yes |
+
 No modelled queue on a link between two study junctions reaches the upstream junction in any scenario; the closest is PM J2 NB_T, 68 m per lane on a 170 m link.
 
 Lane-group detail (volumes, saturation flows, greens, delays, queues) is in [`results/junction_lane_groups.csv`](results/junction_lane_groups.csv) and movement volumes by component in [`results/movement_volumes.csv`](results/movement_volumes.csv).
@@ -198,7 +199,7 @@ Because the background volumes are invented, the most useful output is how much 
 
 ![Background sensitivity](results/figures/scale_sensitivity.png)
 
-This part of the result depends much less on the synthetic inputs: the development uses about 0.01 to 0.07 of headroom at J2 and J3, and more at J1, where its traffic is a large share of the side road. Whether the corridor actually has the headroom is something only a count can settle.
+These multipliers also depend on the synthetic volumes: the last column is roughly the site's traffic divided by the assumed background, so half the background would double it. As modelled, the development uses about 0.01 to 0.07 of headroom at J2 and J3, and more at J1, where its traffic is a large share of the side road. Whether the corridor actually has the headroom is something only a count can settle.
 
 ### 6.2 Sensitivity to the trip rate
 
@@ -212,6 +213,19 @@ This part of the result depends much less on the synthetic inputs: the developme
 
 Re-optimised timings in every row. Changing the trip rate moves J1 by about 0.1 and J3 by about 0.01; the trip-rate choice matters much less than the background level.
 
+### 6.3 Sensitivity to the route: Chuan Lane
+
+The analysis above sends every trip of the three Chuan Grove sites through J1. That is an assumption, and a heavy one: the OpenStreetMap extract shows a second public road, Chuan Lane (two-way, e.g. OSM way 1393690257), from Chuan Grove close to the site to an unsignalised junction with Lorong Chuan south of J1. The southern gateway (56% of trips) could use it. The table repeats J1 with all southern-gateway traffic of the three sites on Chuan Lane.
+
+| Peak | Route assumption | Site traffic through J1 (pcu/h) | Future base x | With development, base timings | With development, re-optimised |
+| --- | --- | ---: | ---: | ---: | ---: |
+| AM | all trips through J1 (adopted) | 260 | 0.58 | 0.81 | 0.67 |
+| AM | southern trips by Chuan Lane | 115 | 0.56 | 0.77 | 0.61 |
+| PM | all trips through J1 (adopted) | 217 | 0.73 | 1.01 | 0.80 |
+| PM | southern trips by Chuan Lane | 96 | 0.68 | 1.01 | 0.72 |
+
+The right turn from Lorong Chuan into Chuan Grove serves the other three gateways, so in the PM peak it still reaches x = 1.01 with the base timings. That assumes none of those drivers divert: OSM also tags a right-turn lane from southbound Lorong Chuan into Chuan Lane (way 630845901), so some could, and this is not tested. The re-optimised J1 is less loaded than reported above. The Chuan Lane / Lorong Chuan junction, which would then carry up to 144 pcu/h from this site in the AM peak plus the traffic of the two committed sites, is not analysed; a real TIA would have to include it.
+
 ## 7. Mitigation and recommendations
 
 Within the limits of this screening study:
@@ -219,7 +233,7 @@ Within the limits of this screening study:
 1. **Retime J1** when the site and the two committed Chuan Grove sites are occupied: the right turn from Lorong Chuan into Chuan Grove needs a longer protected phase (about 9 s effective green instead of 7 s in the PM peak). Check the right-turn pocket length on site; the modelled queue is 27 m.
 2. **Count before concluding anything about J3.** It is close to capacity in this model for reasons that have nothing to do with the site; if a survey confirms that, the issue belongs to the corridor, not to this development.
 3. **Pedestrian link to Ang Mo Kio Avenue 1.** The bus stops there and Lorong Chuan MRT Exit B are just inside or just outside LTA's PTAL walking limits, so a direct, sheltered pedestrian route from the north of the site would raise the PTAL and the public-transport share more than any road measure. This is the kind of non-PT improvement the 2020 Addendum (s2.2) asks for.
-4. **Pick-up/drop-off.** Not assessed. With three developments totalling about 2,000 homes on one cul-de-sac, the Addendum's PUDO analysis (s2.4) would be required.
+4. **Pick-up/drop-off.** Not assessed. With three developments totalling about 2,000 homes off one short road, the Addendum's PUDO analysis (s2.4) would be required.
 5. **What a real TIA would add:** a scoping meeting with LTA, classified turning counts in 15-minute intervals on a Tuesday to Thursday, observed signal timings, SIDRA models calibrated to observed queues, a trip-rate survey at a comparable condominium, a network walking-distance PTAL, the site access junction, and the Walk Cycle Plan.
 
 ## 8. Construction phase: temporary traffic control plan
@@ -269,6 +283,8 @@ Within the limits of this screening study:
 
 One open lane carries the peak demand comfortably (COP Condition I), so the COP's rule that lane closure is not allowed in peak hours where demand exceeds capacity (Condition II) does not bite. Working outside the peak hours (6.00am to 9.30am and 5.00pm to 8.00pm, Monday to Saturday, COP definitions) would still be the sensible default, because school and residential traffic on Chuan Grove is peaky.
 
+**Not covered by the layout: Chuan Lane.** It joins this carriageway at chainage 209 m, after S1 and S2, so drivers from Chuan Lane would see only S3 before the taper. A real plan needs warning signs on that approach as well.
+
 **Checklist (from COP chapters 2 and 3):**
 
 - [ ] Appoint a competent person in charge and a full-time qualified supervisor before work starts (2-7.1, 3-8.1).
@@ -288,14 +304,16 @@ This is an indicative layout produced for a study. Real temporary traffic contro
 
 ## 9. Public transport accessibility (PTAL)
 
-LTA's Annex H method (Transport for London's PTAL, adapted), steps 1 to 7, at the site centroid, with DataMall AM peak bus headways and an assumed Circle Line frequency of 20 trains per hour (assumption, not a dataset). Annex H wants walking distances over the walking network; this study has none, so the result is shown for two crude bounds.
+LTA's Annex H method (Transport for London's PTAL, adapted), steps 1 to 7, at the site centroid, with DataMall AM peak bus headways and an assumed Circle Line frequency of 20 trains per hour (assumption, not a dataset). Annex H wants walking distances over the walking network; this study has none, so the result is shown for two crude assumptions; they are not bounds.
 
 | Walking distance | Access index | PTAL | Bus services within 400 m | Rail stations within 800 m |
 | --- | ---: | ---: | ---: | ---: |
 | Straight-line distance | 20.2 | **5** | 12 | 1 |
 | Straight line x 1.3 | 2.6 | **1b** | 0 | 1 |
 
-Nearest bus stop 363 m and nearest MRT exit (Lorong Chuan MRT Station Exit B) 565 m from the site centroid in a straight line. The answer flips between two very different PTAL bands on the walking distance alone, which is itself the finding: pedestrian access on the north side of the site decides it.
+Both values sit just above a band edge (20.16 against 20.00, 2.61 against 2.50), so they also depend on the assumed rail frequency: with 15 trains per hour instead of 20 they become 4 and 1a. With a detour factor of 1.5 nothing is within the walking limits and the PTAL is 0 ([`results/ptal_sensitivity.csv`](results/ptal_sensitivity.csv)).
+
+Nearest bus stop 363 m and nearest MRT exit (Lorong Chuan MRT Station Exit B) 565 m from the site centroid in a straight line. The answer flips between two very different PTAL bands on the walking distance, which is itself the finding: pedestrian access on the north side of the site decides it.
 
 ## 10. What is real, what is assumed, what is synthetic
 
@@ -314,6 +332,7 @@ Nearest bus stop 363 m and nearest MRT exit (Lorong Chuan MRT Station Exit B) 56
 | Speed bands | Real: DataMall samples; AM from one Monday only |
 | Rail frequency for PTAL, walking detour factor | **Assumed** |
 | Opening year, growth rate | **Assumed** (growth at the top of LTA's typical range) |
+| All site trips through J1, none by Chuan Lane | **Assumed**; Section 6.3 tests the alternative |
 | TCP works location and extent | **Assumed**; layout distances from the LTA COP |
 
 Not covered: SIDRA or micro-simulation, the site access junction, PUDO, the Walk Cycle Plan, public-transport capacity, parking provision, weekend peaks, road safety review, and the network-level queue interaction that a Type 2 TIA would model.

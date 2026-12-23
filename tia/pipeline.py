@@ -1,6 +1,7 @@
 """Run the whole assessment from config/ and data/inputs/ and return one results dictionary."""
 from __future__ import annotations
 
+import copy
 import csv
 import json
 import math
@@ -201,6 +202,26 @@ def rate_sensitivity(d: dict, shares: dict, tg: dict) -> list[dict]:
     return rows
 
 
+def chuan_lane_sensitivity(d: dict, shares: dict, site_pcu: dict, committed_pcu: dict) -> list[dict]:
+    """J1 with all southern-gateway traffic of the three Chuan Grove sites moved to Chuan Lane, the public road
+    in the OSM extract that joins Chuan Grove to Lorong Chuan south of J1. The main analysis sends every trip
+    through J1. The unsignalised Chuan Lane / Lorong Chuan junction itself is not analysed."""
+    alt = copy.deepcopy(d)
+    alt["junctions"]["paths"]["S"] = {
+        way: [[jid, mv] for jid, mv in path if jid != "J1"] for way, path in d["junctions"]["paths"]["S"].items()}
+    rows = []
+    for case, dd in (("all trips through J1 (adopted)", d), ("southern trips by Chuan Lane", alt)):
+        for peak in d["study"]["assessment"]["peaks"]:
+            vols = scenario_volumes(dd, peak, shares, site_pcu, committed_pcu)
+            res = analyse_scenarios(dd, vols)["J1"]
+            rows.append({"case": case, "peak": peak, "junction": "J1",
+                         "development_pcu_h": sum(vols["components"]["development"]["J1"].values()),
+                         "max_x_future_base": res["future_base"]["max_x"],
+                         "max_x_future_dev_fixed": res["future_dev_fixed"]["max_x"],
+                         "max_x_future_dev_opt": res["future_dev_opt"]["max_x"]})
+    return rows
+
+
 # ---------------------------------------------------------------- PTAL
 def ptal_assessment(d: dict) -> dict:
     cfg = d["study"]["ptal"]
@@ -233,6 +254,21 @@ def ptal_assessment(d: dict) -> dict:
     return out
 
 
+def ptal_sensitivity(d: dict) -> list[dict]:
+    """The PTAL under other values of its two assumed inputs, rail frequency and walking detour factor."""
+    base = d["study"]["ptal"]
+    rows = []
+    for tph, detour in ((base["rail_trains_per_hour"], 1.0), (base["rail_trains_per_hour"], 1.1),
+                        (base["rail_trains_per_hour"], 1.3), (base["rail_trains_per_hour"], 1.5),
+                        (15, 1.0), (15, 1.3)):
+        alt = {**d, "study": {**d["study"], "ptal": {**base, "rail_trains_per_hour": tph,
+                                                     "walk_detour_factor": detour}}}
+        r = ptal_assessment(alt)["with_detour_factor"]
+        rows.append({"walk_detour_factor": detour, "rail_trains_per_hour": tph,
+                     "access_index": r["access_index"], "ptal": r["ptal"]})
+    return rows
+
+
 # ---------------------------------------------------------------- TCP
 def tcp_route(d: dict) -> list[tuple[float, float]]:
     """The approach route as one polyline in SVY21: the listed OSM ways joined end to end."""
@@ -263,8 +299,12 @@ def tcp_plan(d: dict, results: dict, vols: dict) -> dict:
         queue[peak] = max(groups["CG_L"]["queue_m_per_lane"], groups["CG_R"]["queue_m_per_lane"])
     chk = tcp.checks(lay, total, total, demand, cfg["work_zone_lane_capacity_pcu_per_h"], queue)
     pts = {k: tcp.point_at(route, s) for k, s in lay["stations"].items()}
+    # where Chuan Lane joins the affected carriageway: the shared OSM vertex
+    lane_vertices = {tuple(p) for p in by_id[cfg["side_road_osm_way_id"]]}
+    join = max(i for i, p in enumerate(route) if p in lane_vertices)
     return {"layout": lay, "route_length_m": total, "carriageway_start_chainage_m": offset,
-            "stop_line_chainage_m": total, "demand_pcu_h": demand, "queue_m": queue, "checks": chk,
+            "stop_line_chainage_m": total, "chuan_lane_chainage_m": tcp.polyline_length(route[:join + 1]),
+            "demand_pcu_h": demand, "queue_m": queue, "checks": chk,
             "station_points": {k: {"x": p[0], "y": p[1], "heading_rad": p[2]} for k, p in pts.items()},
             "signs": [{"id": s, "sign": n, "basis": b} for s, n, b in tcp.SIGNS],
             "peak_hours": tcp.PEAK_HOURS}
@@ -308,7 +348,9 @@ def run() -> dict:
         "criteria": lta_criteria(results),
         "scale_sensitivity": scale_sensitivity(d, shares, site_pcu, committed_pcu),
         "rate_sensitivity": rate_sensitivity(d, shares, tg),
+        "chuan_lane": chuan_lane_sensitivity(d, shares, site_pcu, committed_pcu),
         "ptal": ptal_assessment(d),
+        "ptal_sensitivity": ptal_sensitivity(d),
         "tcp": tcp_plan(d, results, vols),
         "speedbands": speedband_summary(d),
     }

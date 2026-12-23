@@ -101,6 +101,8 @@ def write_results(R: dict) -> dict:
     _csv(RESULTS / "background_scale_headroom.csv", R["scale_sensitivity"]["headroom"])
     _csv(RESULTS / "background_scale_sweep.csv", R["scale_sensitivity"]["sweep"])
     _csv(RESULTS / "trip_rate_sensitivity.csv", R["rate_sensitivity"])
+    _csv(RESULTS / "chuan_lane_sensitivity.csv", R["chuan_lane"])
+    _csv(RESULTS / "ptal_sensitivity.csv", R["ptal_sensitivity"])
     _csv(RESULTS / "distribution_by_workplace.csv",
          sorted(dist["rows"], key=lambda r: -r["commuters"]))
     _csv(RESULTS / "speedbands_near_junctions.csv", R["speedbands"])
@@ -139,6 +141,8 @@ def summarise(R: dict) -> dict:
         "headroom": R["scale_sensitivity"]["headroom"],
         "ptal": {k: {"access_index": v["access_index"], "ptal": v["ptal"]} for k, v in R["ptal"].items()
                  if isinstance(v, dict) and "ptal" in v},
+        "chuan_lane": R["chuan_lane"],
+        "ptal_sensitivity": R["ptal_sensitivity"],
         "tcp_checks_ok": all(c["ok"] for c in R["tcp"]["checks"]),
     }
     for peak, per_j in R["junctions"].items():
@@ -179,6 +183,11 @@ def render_report(R: dict) -> str:
     sbr_fixed = next(g for g in j1pm["future_dev_fixed"]["lane_groups"] if g["id"] == "SB_R")
     sbr_opt = next(g for g in j1pm["future_dev_opt"]["lane_groups"] if g["id"] == "SB_R")
     j3am = R["junctions"]["AM"]["J3"]
+    cl = {r["peak"]: r for r in R["chuan_lane"] if r["case"].startswith("southern")}
+    crit_fixed_ok = all(r["clears_within_3_cycles"] and r["delay_increase_under_1_cycle"]
+                        for r in R["criteria"] if r["scenario"] == "future_dev_fixed")
+    pts = {(r["walk_detour_factor"], r["rail_trains_per_hour"]): r for r in R["ptal_sensitivity"]}
+    tph = st["ptal"]["rail_trains_per_hour"]
     add(f"- **Development.** URA's Chuan Grove site (2H2026 GLS Reserve List): {f0(st['site']['site_area_m2'])} m2, "
         f"maximum GFA {f0(st['site']['max_gfa_m2'])} m2, about {tg['units']} homes. At 700 or more condominium units "
         f"LTA's Annex A requires a TIA; three junctions put it in the Addendum's Type 1 class (five or fewer).")
@@ -190,23 +199,26 @@ def render_report(R: dict) -> str:
         f"parking class, so the adopted figure sits near the top of that range.")
     add(f"- **Distribution.** {pct(dist['shares']['S'])} of car trips use Lorong Chuan south towards Braddell "
         f"Road and the CTE, {pct(dist['shares']['W'])} Ang Mo Kio Avenue 1 west, {pct(dist['shares']['E'])} "
-        f"Lorong Chuan east and {pct(dist['shares']['SE'])} Serangoon Avenue 3. All site traffic passes junction J1.")
+        f"Lorong Chuan east and {pct(dist['shares']['SE'])} Serangoon Avenue 3. All site traffic is assumed to pass junction J1; "
+        f"Chuan Lane, a second public road from Chuan Grove to Lorong Chuan south of J1, is not used (Section 6.3).")
     add(f"- **Junctions (with synthetic background).** With signal timings re-optimised, every lane group stays at "
         f"or below a degree of saturation of {f2(max(r['future_dev_opt']['max_x'] for pk in R['junctions'].values() for r in pk.values()))}, "
         f"and both LTA criteria are met at all three junctions in both peaks (delay increase at most "
         f"{f1(max(c['delay_increase_s'] for c in R['criteria'] if c['scenario'] == 'future_dev_opt'))} s against a "
         f"limit of one cycle). If the future-base timings are kept, the right turn from Lorong Chuan into "
         f"Chuan Grove (J1, PM peak) reaches x = {f2(sbr_fixed['x'])}; giving it "
-        f"{f1(sbr_opt['green'] - sbr_fixed['green'])} s more green brings it to {f2(sbr_opt['x'])}.")
+        f"{f1(sbr_opt['green'] - sbr_fixed['green'])} s more green brings it to {f2(sbr_opt['x'])}. "
+        f"Both LTA criteria, as this study tests them, are {'also met' if crit_fixed_ok else 'not all met'} with the "
+        f"base timings, so a pass here does not show spare capacity.")
     add(f"- **What drives the answer is the background, not the site.** J3 (Ang Mo Kio Avenue 1) is at "
         f"x = {f2(j3am['future_base']['max_x'])} in the AM future base before any site traffic, and the development "
         f"adds {f2(j3am['future_dev_opt']['max_x'] - j3am['future_base']['max_x'])}. At the longest cycle in LTA's "
-        f"range (150 s), J3 passes 0.90 once the synthetic background is "
-        f"{pct(hr[('AM', 'J3')]['future_dev'] - 1)} higher than assumed. A real classified count at J3 is the first "
+        f"range (150 s), J3 with the development stays at or below 0.90 only while the "
+        f"synthetic background is no more than {pct(hr[('AM', 'J3')]['future_dev'] - 1)} higher than assumed. A real classified count at J3 is the first "
         f"thing this study would need.")
     p_lo, p_hi = R["ptal"]["with_detour_factor"], R["ptal"]["straight_line"]
     add(f"- **Public transport.** The LTA PTAL comes out between **{p_lo['ptal']}** and **{p_hi['ptal']}** depending "
-        f"only on how walking distance is measured: the Ang Mo Kio Avenue 1 bus stops are "
+        f"on how walking distance is measured (and both values sit close to a band edge, Section 9): the Ang Mo Kio Avenue 1 bus stops are "
         f"{f0(R['ptal']['nearest_bus_stop_crow_fly_m'])} m from the site centre in a straight line, right at the "
         f"400 m limit. A direct pedestrian link towards those stops would be the most useful Walk Cycle Plan measure.")
     add(f"- **Construction.** A kerbside lane closure on Chuan Grove laid out to the LTA Code of Practice for "
@@ -235,9 +247,9 @@ def render_report(R: dict) -> str:
         "the point encoded in URA's site-location-plan link. URA does not publish the lot boundary, so the polygon "
         "is for drawing only; no result depends on its exact shape except the PTAL distances.\n")
     add("**Committed developments.** Two earlier GLS sites on Chuan Grove were sold in 2025: about 555 units "
-        "(launched in URA pr24-57) and about 505 units (launched in URA pr25-23); OpenStreetMap marks the first as "
-        "under construction. Their traffic is included in the "
-        "future base at the same per-unit rates as the site and is assumed to use Chuan Grove and J1 as well. "
+        "(launched in URA pr24-57) and about 505 units (launched in URA pr25-23). Their traffic is included in the "
+        "future base at the same per-unit rates as the site and is assumed to use Chuan Grove and J1 as well "
+        "(Section 6.3 tests Chuan Lane). "
         "Other developments in the area (for example the Chuan Park condominium east of Lorong Chuan) are only in "
         "the background growth.\n")
     add("![Site, study junctions and public transport](results/figures/site_context.png)\n")
@@ -395,9 +407,9 @@ def render_report(R: dict) -> str:
                    R["junctions"].items() for jid, sc in per_j.items() for r in sc.values()
                    for g in r["lane_groups"] if g["upstream_link_m"]), key=lambda t: t[0] / t[1])
     if spills:
-        add("Queues reach the upstream junction in: " + "; ".join(spills) + ".\n")
+        add("\nQueues reach the upstream junction in: " + "; ".join(spills) + ".\n")
     else:
-        add(f"No modelled queue on a link between two study junctions reaches the upstream junction in any scenario; "
+        add(f"\nNo modelled queue on a link between two study junctions reaches the upstream junction in any scenario; "
             f"the closest is {longest[2]} {longest[3]} {longest[4]}, {f0(longest[0])} m per lane on a "
             f"{f0(longest[1])} m link.\n")
     add("Lane-group detail (volumes, saturation flows, greens, delays, queues) is in "
@@ -414,7 +426,9 @@ def render_report(R: dict) -> str:
              f2(r["future_base"] - r["future_dev"])] for r in R["scale_sensitivity"]["headroom"]]
     add(table(["Peak", "Junction", "Without development", "With development", "Headroom used by the site"], rows))
     add("\n![Background sensitivity](results/figures/scale_sensitivity.png)\n")
-    add("This part of the result depends much less on the synthetic inputs: the development uses about "
+    add("These multipliers also depend on the synthetic volumes: the last column is roughly the site's traffic "
+        "divided by the assumed background, so half the background would double it. As modelled, the development "
+        "uses about "
         f"{f2(min(r['future_base'] - r['future_dev'] for r in R['scale_sensitivity']['headroom'] if r['junction'] != 'J1'))}"
         f" to {f2(max(r['future_base'] - r['future_dev'] for r in R['scale_sensitivity']['headroom'] if r['junction'] != 'J1'))} "
         "of headroom at J2 and J3, and more at J1, where its traffic is a large share of the side road. "
@@ -434,6 +448,24 @@ def render_report(R: dict) -> str:
     add("\nRe-optimised timings in every row. Changing the trip rate moves J1 by about 0.1 and J3 by about 0.01; "
         "the trip-rate choice matters much less than the background level.\n")
 
+    add("### 6.3 Sensitivity to the route: Chuan Lane\n")
+    add("The analysis above sends every trip of the three Chuan Grove sites through J1. That is an assumption, and a "
+        "heavy one: the OpenStreetMap extract shows a second public road, Chuan Lane (two-way, e.g. OSM way "
+        "1393690257), from Chuan Grove close to the site to an unsignalised junction with Lorong Chuan south of J1. "
+        f"The southern gateway ({pct(dist['shares']['S'])} of trips) could use it. The table repeats J1 with all "
+        "southern-gateway traffic of the three sites on Chuan Lane.\n")
+    add(table(["Peak", "Route assumption", "Site traffic through J1 (pcu/h)", "Future base x",
+               "With development, base timings", "With development, re-optimised"],
+              [[r["peak"], r["case"], f0(r["development_pcu_h"]), f2(r["max_x_future_base"]),
+                f2(r["max_x_future_dev_fixed"]), f2(r["max_x_future_dev_opt"])]
+               for r in sorted(R["chuan_lane"], key=lambda r: r["peak"])], "llrrrr"))
+    add(f"\nThe right turn from Lorong Chuan into Chuan Grove serves the other three gateways, so in the PM peak it "
+        f"still reaches x = {f2(cl['PM']['max_x_future_dev_fixed'])} with the base timings. That assumes none of those "
+        f"drivers divert: OSM also tags a right-turn lane from southbound Lorong Chuan into Chuan Lane (way 630845901), so "
+        f"some could, and this is not tested. The re-optimised J1 is less loaded than reported above. The Chuan Lane / Lorong Chuan junction, which would then carry up to "
+        f"{f0((pcu['AM']['out'] + pcu['AM']['in']) * dist['shares']['S'])} pcu/h from this site in the AM peak plus the "
+        f"traffic of the two committed sites, is not analysed; a real TIA would have to include it.\n")
+
     # 7 Mitigation
     add("## 7. Mitigation and recommendations\n")
     add("Within the limits of this screening study:\n")
@@ -448,7 +480,7 @@ def render_report(R: dict) -> str:
         "inside or just outside LTA's PTAL walking limits, so a direct, sheltered pedestrian route from the north "
         "of the site would raise the PTAL and the public-transport share more than any road measure. This is the "
         "kind of non-PT improvement the 2020 Addendum (s2.2) asks for.")
-    add("4. **Pick-up/drop-off.** Not assessed. With three developments totalling about 2,000 homes on one cul-de-sac, "
+    add("4. **Pick-up/drop-off.** Not assessed. With three developments totalling about 2,000 homes off one short road, "
         "the Addendum's PUDO analysis (s2.4) would be required.")
     add("5. **What a real TIA would add:** a scoping meeting with LTA, classified turning counts in 15-minute "
         "intervals on a Tuesday to Thursday, observed signal timings, SIDRA models calibrated to observed queues, "
@@ -493,6 +525,9 @@ def render_report(R: dict) -> str:
         f"is not allowed in peak hours where demand exceeds capacity (Condition II) does not bite. Working outside "
         f"the peak hours ({t['peak_hours']}, COP definitions) would still be the sensible default, because school "
         f"and residential traffic on Chuan Grove is peaky.\n")
+    add(f"**Not covered by the layout: Chuan Lane.** It joins this carriageway at chainage "
+        f"{f0(t['chuan_lane_chainage_m'])} m, after S1 and S2, so drivers from Chuan Lane would see only S3 before "
+        f"the taper. A real plan needs warning signs on that approach as well.\n")
     add("**Checklist (from COP chapters 2 and 3):**\n")
     for item in [
         "Appoint a competent person in charge and a full-time qualified supervisor before work starts (2-7.1, 3-8.1).",
@@ -522,7 +557,8 @@ def render_report(R: dict) -> str:
     add("LTA's Annex H method (Transport for London's PTAL, adapted), steps 1 to 7, at the site centroid, with "
         "DataMall AM peak bus headways and an assumed Circle Line frequency of "
         f"{st['ptal']['rail_trains_per_hour']} trains per hour (assumption, not a dataset). Annex H wants walking "
-        "distances over the walking network; this study has none, so the result is shown for two crude bounds.\n")
+        "distances over the walking network; this study has none, so the result is shown for two crude assumptions; they "
+        "are not bounds.\n")
     rows = []
     for key, label in (("straight_line", "Straight-line distance"), ("with_detour_factor",
                                                                      f"Straight line x {st['ptal']['walk_detour_factor']}")):
@@ -532,9 +568,15 @@ def render_report(R: dict) -> str:
         rows.append([label, f1(p["access_index"]), f"**{p['ptal']}**", bus_n, rail_n])
     add(table(["Walking distance", "Access index", "PTAL", "Bus services within 400 m", "Rail stations within 800 m"],
               rows, "lrrrr"))
-    add(f"\nNearest bus stop {f0(R['ptal']['nearest_bus_stop_crow_fly_m'])} m and nearest MRT exit "
+    hi15, lo15, far = pts[(1.0, 15)], pts[(1.3, 15)], pts[(1.5, tph)]
+    add(f"\nBoth values sit just above a band edge ({p_hi['access_index']:.2f} against 20.00, "
+        f"{p_lo['access_index']:.2f} against 2.50), so they also depend on the assumed rail frequency: with 15 trains "
+        f"per hour instead of {tph} they become {hi15['ptal']} and {lo15['ptal']}. With a detour factor of 1.5 "
+        f"nothing is within the walking limits and the PTAL is {far['ptal']} "
+        f"([`results/ptal_sensitivity.csv`](results/ptal_sensitivity.csv)).\n")
+    add(f"Nearest bus stop {f0(R['ptal']['nearest_bus_stop_crow_fly_m'])} m and nearest MRT exit "
         f"({R['ptal']['nearest_mrt_exit'].replace('Mrt', 'MRT')}) {f0(R['ptal']['nearest_mrt_exit_crow_fly_m'])} m from the site centroid "
-        f"in a straight line. The answer flips between two very different PTAL bands on the walking distance alone, "
+        f"in a straight line. The answer flips between two very different PTAL bands on the walking distance, "
         f"which is itself the finding: pedestrian access on the north side of the site decides it.\n")
 
     # 10 Limits
@@ -553,6 +595,7 @@ def render_report(R: dict) -> str:
         ["Speed bands", "Real: DataMall samples; AM from one Monday only"],
         ["Rail frequency for PTAL, walking detour factor", "**Assumed**"],
         ["Opening year, growth rate", "**Assumed** (growth at the top of LTA's typical range)"],
+        ["All site trips through J1, none by Chuan Lane", "**Assumed**; Section 6.3 tests the alternative"],
         ["TCP works location and extent", "**Assumed**; layout distances from the LTA COP"],
     ], "ll"))
     add("\nNot covered: SIDRA or micro-simulation, the site access junction, PUDO, the Walk Cycle Plan, "
@@ -566,6 +609,9 @@ def render_readme(R: dict, summary: dict, template: str, mutation: dict | None, 
     pcu = tg["adopted"]["pcu"]
     jx = summary["junctions"]
     hr = {(r["peak"], r["junction"]): r for r in R["scale_sensitivity"]["headroom"]}
+
+    cl_pm = next(r for r in R["chuan_lane"] if r["peak"] == "PM" and r["case"].startswith("southern"))
+    pts = {(r["walk_detour_factor"], r["rail_trains_per_hour"]): r["ptal"] for r in R["ptal_sensitivity"]}
 
     def xs(peak, jid):
         return (f"{f2(jx[f'{peak}_{jid}']['future_base']['max_x'])} -> "
@@ -582,6 +628,10 @@ def render_readme(R: dict, summary: dict, template: str, mutation: dict | None, 
         "J1_PM_FIXED": f2(jx["PM_J1"]["future_dev_fixed"]["max_x"]),
         "CRIT_OPT": "met at all three junctions in both peaks" if summary["criteria_all_pass_reoptimised"]
         else "NOT met everywhere",
+        "X_MAX": f2(max(v["future_dev_opt"]["max_x"] for v in jx.values())),
+        "CRIT_FIXED": "also met" if summary["criteria_all_pass_base_timings"] else "not all met",
+        "CL_PM_FIXED": f2(cl_pm["max_x_future_dev_fixed"]), "CL_PM_OPT": f2(cl_pm["max_x_future_dev_opt"]),
+        "PTAL_LO15": pts[(1.3, 15)], "PTAL_HI15": pts[(1.0, 15)],
         "HR_J3_AM": f2(hr[("AM", "J3")]["future_base"]), "HR_J3_AM_DEV": f2(hr[("AM", "J3")]["future_dev"]),
         "PTAL_LO": summary["ptal"]["with_detour_factor"]["ptal"], "PTAL_HI": summary["ptal"]["straight_line"]["ptal"],
         "TCP_LEN": f0(R["tcp"]["layout"]["zone_lengths_m"]["total"]),
